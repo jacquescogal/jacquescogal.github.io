@@ -5,18 +5,18 @@ import { Slot } from "radix-ui"
 import { cn } from "@/lib/utils"
 
 /**
- * Channel chips and console legends. Hard-cornered, small, letterspaced.
+ * Small labels: a tab of card, letterspaced.
  */
 const badgeVariants = cva(
-  "group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-unit border px-1.5 py-0.5 font-console text-legend font-semibold uppercase tracking-console whitespace-nowrap [&>svg]:pointer-events-none [&>svg]:size-3!",
+  "group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-unit border px-1.5 py-0.5 font-stamp text-legend font-semibold uppercase tracking-stamp whitespace-nowrap [&>svg]:pointer-events-none [&>svg]:size-3!",
   {
     variants: {
       variant: {
-        default: "border-amber/70 bg-amber text-[#17110A]",
-        secondary: "border-amber/20 bg-panel-3 text-bone-soft",
-        destructive: "border-blood/60 bg-blood/20 text-blood",
-        outline: "border-amber/30 bg-transparent text-amber/80",
-        ghost: "border-transparent bg-transparent text-bone-faint",
+        default: "border-transparent bg-paint text-paper-2",
+        secondary: "border-ink/15 bg-paper-3 text-ink-soft",
+        destructive: "border-flag/60 bg-flag/20 text-flag",
+        outline: "border-ink/40 bg-transparent text-ink-soft",
+        ghost: "border-transparent bg-transparent text-ink-faint",
       },
     },
     defaultVariants: {

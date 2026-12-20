@@ -26,7 +26,7 @@ import { Textarea } from "@/components/ui/textarea";
 import { AchievementCenter } from "../achievements/AchievementCenter";
 import { useAchievements } from "../achievements/useAchievements";
 import AssistantDock from "./AssistantDock";
-import HeroAtmosphere, { MoteField, useSubjectParallaxStyle } from "./Atmosphere";
+import HeroAtmosphere, { Goggles, Pool, useSubjectParallaxStyle } from "./Atmosphere";
 import { MissionProgress } from "./ServiceBoard";
 import { cn } from "@/lib/utils";
 import remarkGfm from "remark-gfm";
@@ -44,31 +44,17 @@ const emptyExperiences = {
   hackathons: [],
 };
 
-/* ── Signal channels ─────────────────────────────────────────────────────
-   One colour per section, and nothing else. Colour on this page answers
-   exactly one question — which module am I in — so a sector nameplate, its
-   tab, and its records all carry the same hue.
-
-   Tags used to be tinted by a hash of their own text. That looked like
-   classification and encoded nothing: the same colour meant "Python" here and
-   "Docker" there, and no legend could have explained it. A palette that
-   asserts a category it does not have is the one thing this site is not
-   allowed to do, so tag chips are now uniform and colour stays where it is
-   readable. Amber is never spent on a module: it belongs to the live signal. */
-const MODULE_CHANNELS = {
-  profile: "#7FB2BF",
-  experiences: "#5F9E86",
-  certifications: "#A8843C",
-  projects: "#9186AE",
-  contact: "#C4362B",
-};
-
+/* ── Lanes ───────────────────────────────────────────────────────────────
+   The page is five lanes, numbered like starting blocks. Pool blue is the
+   only colour in the model, so sections are told apart by their number and
+   name, not by a hue each: a palette that asserts a category it does not
+   have would be decoration pretending to be information. */
 const MODULES = [
-  { id: "profile", label: "Profile", target: "profile", color: MODULE_CHANNELS.profile },
-  { id: "experiences", label: "Experience", target: "experiences", color: MODULE_CHANNELS.experiences },
-  { id: "certifications", label: "Certifications", target: "certifications", color: MODULE_CHANNELS.certifications },
-  { id: "projects", label: "Projects", target: "projects", color: MODULE_CHANNELS.projects },
-  { id: "contact", label: "Contact", target: "contact", color: MODULE_CHANNELS.contact },
+  { id: "profile", label: "Profile", target: "profile" },
+  { id: "experiences", label: "Experience", target: "experiences" },
+  { id: "certifications", label: "Certifications", target: "certifications" },
+  { id: "projects", label: "Projects", target: "projects" },
+  { id: "contact", label: "Contact", target: "contact" },
 ];
 
 const slugifyHeading = (value) =>
@@ -164,8 +150,8 @@ const MarkdownHeading = ({
       data-project-heading-slug={slug}
       data-project-heading-base-slug={baseSlug}
       className={cn(
-        "scroll-mt-5 font-console uppercase tracking-console text-bone transition-colors",
-        isActive && "-mx-3 border-l-2 border-amber bg-amber/10 px-3 py-1 text-amber",
+        "scroll-mt-5 font-stamp uppercase tracking-stamp text-ink transition-colors",
+        isActive && "-mx-3 border-l-2 border-paint bg-paint/10 px-3 py-1 text-paint-dim",
         className
       )}
       {...props}
@@ -195,21 +181,21 @@ const createArchiveMarkdownComponents = (activeHeadingSlug, onHeadingRef) => {
   );
 
   return {
-    h1: heading("h1", "mt-0 border-b border-amber/25 pb-3 text-title font-bold leading-tight"),
-    h2: heading("h2", "mt-10 border-b border-amber/15 pb-2 text-lede font-bold leading-snug first:mt-0"),
+    h1: heading("h1", "mt-0 border-b border-ink/15 pb-3 text-title font-bold leading-tight"),
+    h2: heading("h2", "mt-10 border-b border-ink/15 pb-2 text-lede font-bold leading-snug first:mt-0"),
     h3: heading("h3", "mt-8 text-body font-bold leading-6"),
     h4: heading("h4", "mt-6 text-caption font-bold leading-6"),
     h5: heading("h5", "mt-6 text-caption font-bold leading-6"),
-    h6: heading("h6", "mt-6 text-data font-bold leading-6 text-bone-soft"),
-    p: ({ ...props }) => <p className="mt-4 font-read text-lede leading-[1.75] text-bone/90 first:mt-0" {...props} />,
-    ul: ({ ...props }) => <ul className="mt-4 list-disc space-y-2 pl-5 font-read text-lede leading-[1.75] text-bone/90" {...props} />,
-    ol: ({ ...props }) => <ol className="mt-4 list-decimal space-y-2 pl-5 font-read text-lede leading-[1.75] text-bone/90" {...props} />,
-    li: ({ ...props }) => <li className="pl-1 marker:text-amber" {...props} />,
-    strong: ({ ...props }) => <strong className="font-bold text-bone" {...props} />,
-    em: ({ ...props }) => <em className="italic text-bone/90" {...props} />,
+    h6: heading("h6", "mt-6 text-data font-bold leading-6 text-ink-soft"),
+    p: ({ ...props }) => <p className="mt-4 font-read text-lede leading-[1.75] text-ink/90 first:mt-0" {...props} />,
+    ul: ({ ...props }) => <ul className="mt-4 list-disc space-y-2 pl-5 font-read text-lede leading-[1.75] text-ink/90" {...props} />,
+    ol: ({ ...props }) => <ol className="mt-4 list-decimal space-y-2 pl-5 font-read text-lede leading-[1.75] text-ink/90" {...props} />,
+    li: ({ ...props }) => <li className="pl-1 marker:text-paint-dim" {...props} />,
+    strong: ({ ...props }) => <strong className="font-bold text-ink" {...props} />,
+    em: ({ ...props }) => <em className="italic text-ink/90" {...props} />,
     a: ({ ...props }) => (
       <a
-        className="font-semibold text-amber underline decoration-amber/40 underline-offset-4 hover:decoration-amber"
+        className="font-semibold text-paint-dim underline decoration-paint/40 underline-offset-4 hover:decoration-paint"
         target="_blank"
         rel="noreferrer"
         {...props}
@@ -217,14 +203,14 @@ const createArchiveMarkdownComponents = (activeHeadingSlug, onHeadingRef) => {
     ),
     blockquote: ({ ...props }) => (
       <blockquote
-        className="mt-5 border-l-2 border-amber bg-amber/8 px-4 py-3 font-read text-lede leading-[1.75] text-bone/85"
+        className="mt-5 border-l-2 border-paint bg-paint/8 px-4 py-3 font-read text-lede leading-[1.75] text-ink/85"
         {...props}
       />
     ),
     code: ({ className, ...props }) => (
       <code
         className={cn(
-          "rounded-unit border border-amber/20 bg-void-deep px-1.5 py-0.5 font-console text-[0.76em] text-amber",
+          "rounded-unit border border-ink/15 bg-recess px-1.5 py-0.5 font-stamp text-[0.76em] text-paint-dim",
           className
         )}
         {...props}
@@ -232,32 +218,32 @@ const createArchiveMarkdownComponents = (activeHeadingSlug, onHeadingRef) => {
     ),
     pre: ({ ...props }) => (
       <pre
-        className="mt-5 overflow-x-auto rounded-unit border border-amber/20 bg-void-deep p-4 font-console text-data leading-6 text-bone/85 [&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-inherit"
+        className="mt-5 overflow-x-auto rounded-unit border border-ink/15 bg-recess p-4 font-stamp text-data leading-6 text-ink/85 [&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-inherit"
         {...props}
       />
     ),
     table: ({ ...props }) => (
-      <div className="mt-5 overflow-x-auto rounded-unit border border-amber/20">
+      <div className="mt-5 overflow-x-auto rounded-unit border border-ink/15">
         <table className="w-full min-w-max border-collapse text-sm" {...props} />
       </div>
     ),
     th: ({ ...props }) => (
       <th
-        className="border-b border-amber/25 bg-panel-3 px-3 py-2 text-left font-console text-label font-bold uppercase tracking-console text-bone"
+        className="border-b border-ink/15 bg-paper-3 px-3 py-2 text-left font-stamp text-label font-bold uppercase tracking-stamp text-ink"
         {...props}
       />
     ),
     td: ({ ...props }) => (
-      <td className="border-b border-amber/10 px-3 py-2 align-top font-read text-body text-bone/85 last:border-b-0" {...props} />
+      <td className="border-b border-ink/15 px-3 py-2 align-top font-read text-body text-ink/85 last:border-b-0" {...props} />
     ),
     img: ({ ...props }) => (
       <img
-        className="mt-5 max-h-[28rem] w-auto max-w-full rounded-unit border border-amber/25 object-contain"
+        className="mt-5 max-h-[28rem] w-auto max-w-full rounded-unit border border-ink/15 object-contain"
         loading="lazy"
         {...props}
       />
     ),
-    hr: ({ ...props }) => <hr className="my-8 border-0 border-t border-amber/15" {...props} />,
+    hr: ({ ...props }) => <hr className="my-8 border-0 border-t border-ink/15" {...props} />,
   };
 };
 
@@ -282,10 +268,12 @@ const experienceTabAliases = {
   achievements: "achievements",
 };
 
+/* Three depths of the same water, far to near, so the tabs stay inside the
+   one-colour rule while still being told apart at a glance. */
 const EXPERIENCE_CHANNELS = {
-  work: "#7FB2BF",
-  education: "#5F9E86",
-  achievements: "#9186AE",
+  work: "#2C6E8E",
+  education: "#6FA3BA",
+  achievements: "#A9CBD9",
 };
 
 /* What the composer opens with. Shown as placeholders so nothing has to be
@@ -604,7 +592,7 @@ const PortfolioShell = () => {
   const getSectionClassName = (sectionKey) =>
     cn(
       "scroll-mt-24 rounded-unit transition-shadow duration-300",
-      highlightedSection === sectionKey && "shadow-[0_0_0_2px_theme(colors.amber.DEFAULT)]"
+      highlightedSection === sectionKey && "shadow-[0_0_0_2px_theme(colors.paint.DEFAULT)]"
     );
 
   const renderExperienceContent = (items) => {
@@ -649,32 +637,37 @@ const PortfolioShell = () => {
   };
 
   return (
-    <div className="keylight relative min-h-screen bg-void text-bone">
-      {/* ── Console header rail ─────────────────────────────────────────── */}
-      <header className="sticky top-0 z-40 border-b border-amber/20 bg-panel-1/95 backdrop-blur-sm">
-        <div className="mx-auto flex max-w-[86rem] items-center justify-between gap-3 px-3 py-2 sm:px-6 lg:px-8">
+    <div className="relative min-h-screen bg-backdrop text-ink">
+      {/* The model's walls. The header below is the fourth. */}
+      <span aria-hidden="true" className="wall wall-l" />
+      <span aria-hidden="true" className="wall wall-r" />
+      <span aria-hidden="true" className="wall wall-b" />
+
+      {/* ── Top wall ────────────────────────────────────────────────────── */}
+      <header className="flap sticky top-0 z-40">
+        <div className="mx-auto flex max-w-[86rem] items-center justify-between gap-3 px-4 py-2.5 sm:px-7 lg:px-9">
           <button
             type="button"
             onClick={() => scrollTo("profile")}
-            className="flex min-w-0 items-center gap-2.5 rounded-unit py-1 pr-2 text-left"
+            className="flex min-w-0 items-center gap-2.5 rounded-unit py-0.5 pr-2 text-left"
           >
             <span
               aria-hidden="true"
-              className="flex size-6 shrink-0 items-center justify-center border-2 border-amber"
+              className="flex size-7 shrink-0 items-center justify-center rounded-unit bg-paint font-display text-body font-extrabold text-paper-2 shadow-raise"
             >
-              <span className="size-2 bg-amber" />
+              J
             </span>
             <span className="min-w-0">
-              <span className="block truncate font-console text-caption font-bold uppercase tracking-console text-bone">
+              <span className="block truncate font-display text-lede font-extrabold leading-tight text-ink">
                 Jacques Cogal
               </span>
-              <span className="hidden truncate font-console text-micro uppercase tracking-console text-bone-faint min-[380px]:block">
+              <span className="hidden truncate font-stamp text-micro uppercase tracking-stamp text-ink-faint min-[380px]:block">
                 Software engineer · Singapore
               </span>
             </span>
           </button>
 
-          <nav aria-label="Modules" className="hidden items-center gap-0.5 lg:flex">
+          <nav aria-label="Modules" className="hidden items-center gap-1 lg:flex">
             {MODULES.map((module, index) => (
               <button
                 key={module.id}
@@ -682,15 +675,13 @@ const PortfolioShell = () => {
                 onClick={() => scrollTo(module.target)}
                 aria-current={currentSection === module.id ? "true" : undefined}
                 className={cn(
-                  "flex items-baseline gap-1.5 rounded-unit px-2.5 py-1.5 font-console text-label font-semibold uppercase tracking-console transition-colors",
+                  "flex items-baseline gap-1.5 rounded-unit px-2.5 py-1.5 font-stamp text-label font-semibold uppercase tracking-stamp transition-[background-color,color,box-shadow]",
                   currentSection === module.id
-                    ? "bg-amber/12 text-amber"
-                    : "text-bone-faint hover:bg-amber/8 hover:text-bone"
+                    ? "bg-paper-2 text-ink shadow-raise"
+                    : "text-ink-soft hover:bg-paper-2/60 hover:text-ink"
                 )}
               >
-                <span className="tabular text-micro opacity-60">
-                  {String(index + 1).padStart(2, "0")}
-                </span>
+                <span className="tabular text-micro opacity-60">{index + 1}</span>
                 {module.label}
               </button>
             ))}
@@ -708,20 +699,17 @@ const PortfolioShell = () => {
 
       <div className="mx-auto grid max-w-[86rem] gap-6 px-3 py-5 sm:px-6 sm:py-7 lg:grid-cols-[minmax(0,1fr)_25rem] lg:gap-7 lg:px-8">
         <main className="min-w-0 space-y-12 sm:space-y-16">
-          {/* ── The console ────────────────────────────────────────────── */}
+          {/* ── The scene ──────────────────────────────────────────────── */}
           <section ref={profileRef} className={getSectionClassName("profile")}>
-            <div className="overflow-hidden rounded-unit border border-amber/25 shadow-plate">
-              {/* The subject and the claim share one plate. The portrait is the
-                  first thing loaded into the analyser, so it holds real size
-                  and sits level with the headline rather than filed beneath
-                  it.
-
-                  The plate sits a full step above the sections below it on
-                  panel-2, and carries the room: haze, dust, and parallax. It is
-                  the only surface on the page with ambient motion. */}
+            <div className="overflow-hidden rounded-unit shadow-plate">
+              {/* One sheet of white card with the pool along its foot. The
+                  portrait is mounted on it at real size, level with the
+                  headline, and the water is the only thing on the page with
+                  ambient motion. The bottom padding is the pool's depth: the
+                  content stops where the lane rope starts. */}
               <div
                 ref={heroPlateRef}
-                className="relative isolate grid gap-6 overflow-hidden bg-panel-2 px-4 py-6 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-8 sm:px-8 sm:py-9 lg:gap-10"
+                className="grain relative isolate grid gap-8 overflow-hidden bg-paper-1 px-5 pb-40 pt-8 sm:grid-cols-[auto_minmax(0,1fr)] sm:gap-10 sm:px-9 sm:pt-10 lg:gap-12"
               >
                 <HeroAtmosphere plateRef={heroPlateRef} />
                 <SubjectPortrait style={subjectParallaxStyle} />
@@ -729,31 +717,28 @@ const PortfolioShell = () => {
                 <div className="relative z-10 min-w-0">
                   <div className="flex flex-wrap items-center gap-2.5">
                     <Badge>Open to conversations</Badge>
-                    <span className="font-console text-legend uppercase tracking-console text-bone-faint">
+                    <span className="font-stamp text-legend uppercase tracking-stamp text-ink-faint">
                       Available for focused engineering conversations
                     </span>
                   </div>
-                  {/* Amber-dim measured 4.47:1 on the lifted hero plate — the
-                      one placement of that token bright enough to fail. Bone
-                      also reads better here: a quiet name over a loud role. */}
-                  <p className="mt-5 font-console text-label font-semibold uppercase tracking-console-wide text-bone-soft">
+                  <p className="mt-6 font-stamp text-label font-semibold uppercase tracking-stamp-wide text-ink-soft">
                     Jacques Cogal
                   </p>
-                  <h1 className="mt-1.5 max-w-[13ch] font-console text-display font-bold uppercase tracking-console text-bone">
+                  <h1 className="cut-letters mt-1.5 max-w-[9ch] text-display text-ink">
                     Software Engineer
                   </h1>
-                  <p className="mt-5 max-w-xl font-read text-lede leading-[1.75] text-bone-soft">
+                  <p className="mt-5 max-w-xl font-read text-lede text-ink-soft">
                     Looking to solve meaningful problems and write impactful code across
-                    full-stack, data, and AI systems.
+                    full-stack, data, and AI systems. Usually found in a lane or a terminal.
                   </p>
 
                   <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
-                    <FileField label="Sector" value="Singapore" />
+                    <FileField label="Based in" value="Singapore" />
                     <FileField label="Employer" value="UBS" />
                     <FileField label="Focus" value="Full-stack · Data · AI systems" />
                   </dl>
 
-                  <div className="mt-6 flex flex-wrap gap-2">
+                  <div className="mt-6 flex flex-wrap gap-2.5">
                     <Button type="button" onClick={downloadResume}>
                       <IconDownload />
                       Resume
@@ -785,7 +770,7 @@ const PortfolioShell = () => {
                 </div>
               </div>
 
-              {/* The console's own readout: how far this visit has got. */}
+              {/* How far this visit has got, on the model's own base. */}
               <MissionProgress
                 unlocked={achievementsState.progress.unlocked}
                 total={achievementsState.progress.total}
@@ -796,13 +781,12 @@ const PortfolioShell = () => {
           {/* ── Experience ─────────────────────────────────────────────── */}
           <section ref={experienceRef} className={getSectionClassName("experiences")}>
             <SectorHeader
-              index="02"
+              index="2"
               name="Experience"
-              color={MODULE_CHANNELS.experiences}
               note="Roles, training, and team wins in running order, most recent first."
             />
             <Tabs value={experienceTab} onValueChange={setExperienceTab} className="mt-5">
-              <TabsList className="w-full min-w-0 overflow-x-auto">
+              <TabsList className="w-full min-w-0 overflow-x-auto rounded-t-unit bg-paper-1 px-1 shadow-raise">
                 {[
                   ["work", "Work"],
                   ["education", "Education"],
@@ -841,9 +825,8 @@ const PortfolioShell = () => {
             className={getSectionClassName("certifications")}
           >
             <SectorHeader
-              index="03"
+              index="3"
               name="Certifications"
-              color={MODULE_CHANNELS.certifications}
               note="Cloud and AI credentials. Validity is computed at request time, not claimed."
             />
             <CredentialRecords
@@ -861,9 +844,8 @@ const PortfolioShell = () => {
           {/* ── Projects ───────────────────────────────────────────────── */}
           <section ref={projectRef} className={getSectionClassName("projects")}>
             <SectorHeader
-              index="04"
+              index="4"
               name="Projects"
-              color={MODULE_CHANNELS.projects}
               note="Pinned public repositories, straight from GitHub. Open a README to read the work behind the card."
             />
             {projectsLoading ? (
@@ -894,23 +876,22 @@ const PortfolioShell = () => {
           {/* ── Contact ────────────────────────────────────────────────── */}
           <section ref={contactRef} className={getSectionClassName("contact")}>
             <SectorHeader
-              index="05"
+              index="5"
               name="Contact"
-              color={MODULE_CHANNELS.contact}
               note="Roles, collaborations, or technical discussions. This composes a mail in your own client."
             />
-            <div className="mt-5 overflow-hidden rounded-unit border border-amber/20 shadow-plate">
-              <div className="flex items-center justify-between gap-3 border-b border-amber/15 bg-panel-3 px-4 py-2">
-                <span className="con-label-wide text-legend text-bone-soft">
-                  Outbound transmission
+            <div className="mt-5 overflow-hidden rounded-unit border border-ink/15 shadow-plate">
+              <div className="flex items-center justify-between gap-3 border-b border-ink/15 bg-paper-3 px-4 py-2">
+                <span className="stamp-label-wide text-legend text-ink-soft">
+                  Send a note
                 </span>
-                <span className="font-console text-legend uppercase tracking-console text-bone-faint">
-                  Channel 1
+                <span className="font-stamp text-legend uppercase tracking-stamp text-ink-faint">
+                  By e-mail
                 </span>
               </div>
-              <div className="grid gap-4 bg-panel-1 p-4 sm:grid-cols-2 sm:p-6">
+              <div className="grid gap-4 bg-paper-1 p-4 sm:grid-cols-2 sm:p-6">
                 <FormField className="sm:col-span-2" label="To" htmlFor="contact-to">
-                  <Input id="contact-to" value="Jacques" readOnly className="bg-panel-2 text-bone-soft" />
+                  <Input id="contact-to" value="Jacques" readOnly className="bg-paper-2 text-ink-soft" />
                 </FormField>
                 <FormField label="Name" htmlFor="name">
                   <Input
@@ -953,36 +934,36 @@ const PortfolioShell = () => {
             </div>
           </section>
 
-          {/* ── Bus terminates ─────────────────────────────────────────── */}
-          <footer className="border-t border-amber/15 pt-6 pb-2">
-            <div className="flex flex-wrap items-center justify-between gap-4">
-              <div className="flex items-center gap-3">
-                <span aria-hidden="true" className="h-[2px] w-12 bg-bone-faint" />
-                <span className="font-console text-legend uppercase tracking-console text-bone-faint">
-                  End of bus
+          {/* ── The far wall of the pool ───────────────────────────────── */}
+          <footer className="pb-3">
+            <div className="grain relative isolate overflow-hidden rounded-unit bg-paper-1 shadow-plate">
+              <div className="relative z-10 flex flex-wrap items-center justify-between gap-4 px-5 pb-40 pt-5 sm:px-7">
+                <span className="font-stamp text-legend uppercase tracking-stamp-wide text-ink-faint">
+                  End of the lane
                 </span>
+                <div className="flex flex-wrap items-center gap-2">
+                  <a
+                    href="https://github.com/jacquescogal"
+                    target="_blank"
+                    rel="noreferrer"
+                    className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
+                    onClick={() => unlockAchievement("source-curious")}
+                  >
+                    <GithubButtonMark />
+                    GitHub
+                  </a>
+                  <a
+                    href="https://www.linkedin.com/in/j-cogal/"
+                    target="_blank"
+                    rel="noreferrer"
+                    className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
+                  >
+                    <IconBrandLinkedin />
+                    LinkedIn
+                  </a>
+                </div>
               </div>
-              <div className="flex flex-wrap items-center gap-2">
-                <a
-                  href="https://github.com/jacquescogal"
-                  target="_blank"
-                  rel="noreferrer"
-                  className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
-                  onClick={() => unlockAchievement("source-curious")}
-                >
-                  <GithubButtonMark />
-                  GitHub
-                </a>
-                <a
-                  href="https://www.linkedin.com/in/j-cogal/"
-                  target="_blank"
-                  rel="noreferrer"
-                  className={cn(buttonVariants({ variant: "ghost", size: "sm" }))}
-                >
-                  <IconBrandLinkedin />
-                  LinkedIn
-                </a>
-              </div>
+              <Pool scale={1.25} />
             </div>
           </footer>
         </main>
@@ -998,15 +979,14 @@ const PortfolioShell = () => {
       {/* ── Analysis view ────────────────────────────────────────────────── */}
       <Dialog open={projectArchiveOpen} onOpenChange={setProjectArchiveOpen}>
         <DialogContent className="grid max-h-[min(48rem,calc(100vh-2rem))] grid-rows-[auto_minmax(0,1fr)] overflow-hidden p-0 sm:max-w-5xl">
-          <DialogHeader className="shrink-0 gap-1 border-b border-amber/20 bg-panel-3 px-4 py-3 pr-14 sm:px-5">
+          <DialogHeader className="shrink-0 gap-1 border-b border-ink/15 bg-paper-3 px-4 py-3 pr-14 sm:px-5">
             <div className="flex items-center gap-2">
               <span
                 aria-hidden="true"
-                className="h-2 w-2 shrink-0"
-                style={{ backgroundColor: MODULE_CHANNELS.projects }}
+                className="h-2 w-2 shrink-0 rounded-full bg-paint"
               />
-              <span className="font-console text-legend uppercase tracking-console text-bone-faint">
-                Source analysis
+              <span className="font-stamp text-legend uppercase tracking-stamp text-ink-faint">
+                Project README
               </span>
             </div>
             <DialogTitle>{selectedProject?.title || "Project archive"}</DialogTitle>
@@ -1016,7 +996,7 @@ const PortfolioShell = () => {
           </DialogHeader>
           <div
             className={cn(
-              "grid min-h-0 bg-panel-2",
+              "grid min-h-0 bg-paper-2",
               projectArchiveHeadings.length > 0 &&
                 "grid-rows-[auto_minmax(0,1fr)] lg:grid-cols-[14rem_minmax(0,1fr)] lg:grid-rows-1"
             )}
@@ -1024,10 +1004,10 @@ const PortfolioShell = () => {
             {projectArchiveHeadings.length > 0 && (
               <nav
                 aria-label="README sections"
-                className="min-w-0 border-b border-amber/15 bg-panel-1 px-4 py-3 sm:px-6 lg:min-h-0 lg:overflow-y-auto lg:border-b-0 lg:border-r lg:px-4 lg:py-5"
+                className="min-w-0 border-b border-ink/15 bg-paper-1 px-4 py-3 sm:px-6 lg:min-h-0 lg:overflow-y-auto lg:border-b-0 lg:border-r lg:px-4 lg:py-5"
               >
-                <div className="mb-2.5 font-console text-legend font-bold uppercase tracking-console-wide text-bone-faint">
-                  Frame index
+                <div className="mb-2.5 font-stamp text-legend font-bold uppercase tracking-stamp-wide text-ink-faint">
+                  Contents
                 </div>
                 <div className="flex gap-1 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
                   {projectArchiveHeadings.map((heading) => {
@@ -1038,12 +1018,12 @@ const PortfolioShell = () => {
                         type="button"
                         aria-current={isActive ? "true" : undefined}
                         className={cn(
-                          "shrink-0 border-l-2 px-2.5 py-1.5 text-left font-console text-label font-semibold uppercase tracking-console transition-colors lg:shrink lg:whitespace-normal",
+                          "shrink-0 border-l-2 px-2.5 py-1.5 text-left font-stamp text-label font-semibold uppercase tracking-stamp transition-colors lg:shrink lg:whitespace-normal",
                           heading.depth === 2 && "lg:pl-4",
                           heading.depth >= 3 && "lg:pl-6",
                           isActive
-                            ? "border-amber bg-amber/12 text-amber"
-                            : "border-transparent text-bone-faint hover:border-amber/40 hover:text-bone"
+                            ? "border-paint bg-paint/12 text-paint-dim"
+                            : "border-transparent text-ink-faint hover:border-ink/40 hover:text-ink"
                         )}
                         onClick={() => scrollToProjectHeading(heading.slug)}
                       >
@@ -1071,7 +1051,7 @@ const PortfolioShell = () => {
                     {selectedProject.readmeContent}
                   </ReactMarkdown>
                 ) : (
-                  <p className="font-read text-body text-bone-soft">
+                  <p className="font-read text-body text-ink-soft">
                     This pinned repository does not have a README.md available yet.
                   </p>
                 )}
@@ -1085,88 +1065,49 @@ const PortfolioShell = () => {
 };
 
 /* ── The subject ──────────────────────────────────────────────────────────
-   The portrait, loaded into the analyser: reticle brackets on the frame, a
-   scan sweep on load, and a coordinate readout. It sits in the headline plate
-   at a size that reads as a subject under examination rather than an avatar.
-
-   The graticule that used to sit over the image is gone. Framing devices
-   around the photograph do the analyser's work; a mesh printed across the
-   subject's face only made the photograph harder to read, which is the exact
-   opposite of what a portrait at this size is for. */
+   The portrait, mounted on a white card with a caption strip, set a degree
+   off square so it reads as placed by hand. Swim goggles rest against its
+   lower corner: the one prop in the model, and the reason there is a pool. */
 const SubjectPortrait = ({ style }) => (
   /* Widest where it stands alone above the headline, trimmed at `sm` where it
-     shares the row, and back to full size once the plate can afford it. */
-  <div className="reticle relative z-10 w-60 shrink-0 self-start sm:w-52 lg:w-60" style={style}>
-    <div className="relative overflow-hidden border border-amber/30">
-      <img
-        src="/jacques.jpg"
-        alt="Jacques Cogal"
-        className="block aspect-[4/5] w-full object-cover"
-      />
-      {/* The analyser re-reading the frame every nine seconds. Once on load was
-          a moment most visitors never saw — they arrive, look at the headline,
-          and by the time they look at the portrait it has already happened. */}
-      <span
-        aria-hidden="true"
-        className="absolute inset-x-0 top-0 h-10 animate-scan-repeat bg-gradient-to-b from-transparent via-amber/45 to-transparent"
-      />
-      {/* Inset past the 13px reticle brackets, which otherwise print straight
-          through the readout. */}
-      <span
-        aria-hidden="true"
-        className="absolute bottom-1.5 left-4 font-console text-micro uppercase tracking-console text-amber/90"
-      >
-        224–176
-      </span>
-      <span
-        aria-hidden="true"
-        className="absolute bottom-1.5 right-4 font-console text-micro uppercase tracking-console text-amber/90"
-      >
-        Subject 01
-      </span>
-    </div>
-    <span aria-hidden="true" className="reticle-corners" />
-  </div>
+     shares the row, and back to full size once the sheet can afford it. The
+     left margin leaves room for the goggles, which overhang the card. */
+  <figure
+    className="relative z-10 mb-6 ml-6 w-56 shrink-0 self-start rounded-unit bg-paper-2 p-2 pb-8 shadow-lift sm:ml-8 sm:w-52 lg:w-60"
+    style={style}
+  >
+    <img
+      src="/jacques.jpg"
+      alt="Jacques Cogal"
+      className="block aspect-[4/5] w-full object-cover"
+    />
+    <figcaption className="absolute inset-x-0 bottom-2 pr-3 text-right font-stamp text-micro uppercase tracking-stamp-wide text-ink-faint">
+      Jacques · Singapore
+    </figcaption>
+    <Goggles className="-bottom-9 -left-14" style={{ transform: "rotate(-12deg)" }} width={126} />
+  </figure>
 );
 
 const FileField = ({ label, value }) => (
   <div className="min-w-0">
-    <dt className="font-console text-micro font-bold uppercase tracking-console-wide text-bone-faint">
+    <dt className="font-stamp text-micro font-bold uppercase tracking-stamp-wide text-ink-faint">
       {label}
     </dt>
     {/* File fields wrap rather than truncate: a dossier never abbreviates the
         subject's class to an ellipsis. */}
-    <dd className="mt-1 font-console text-data font-semibold uppercase leading-tight tracking-console text-bone">
+    <dd className="mt-1 font-stamp text-data font-semibold uppercase leading-tight tracking-stamp text-ink">
       {value}
     </dd>
   </div>
 );
 
-/* ── Reactive instruments ─────────────────────────────────────────────────
-   Motion below the hero is caused, never ambient. A section sweeps once, the
-   moment its feed actually lands; a readout counts up once, the first time it
-   is looked at. Nothing here loops, so the page is still after a few seconds
-   and the movement carries information rather than mood. */
-
-/** One amber pass across a panel the instant its data arrives. */
-const FeedSweep = ({ armed }) => {
-  const [swept, setSwept] = useState(false);
-
-  useEffect(() => {
-    if (!armed || swept) return undefined;
-    const timer = window.setTimeout(() => setSwept(true), 1200);
-    return () => window.clearTimeout(timer);
-  }, [armed, swept]);
-
-  if (!armed || swept) return null;
-
-  return (
-    <span
-      aria-hidden="true"
-      className="pointer-events-none absolute inset-y-0 left-0 z-20 w-1/3 animate-feed-sweep bg-gradient-to-r from-transparent via-amber/20 to-transparent"
-    />
-  );
-};
+/* ── Caused motion ────────────────────────────────────────────────────────
+   Motion below the hero is caused, never ambient. A panel stands up once, the
+   moment its data actually lands, the way a sheet is hinged up into a model;
+   a count runs up once, the first time it is looked at. Nothing here loops,
+   so the page is still after a few seconds and the movement carries
+   information rather than mood. The stand-up is `animate-pop-up` on the
+   panel itself. */
 
 /** A record count that comes up to its real value when first seen. */
 const CountReadout = ({ value, suffix, className }) => {
@@ -1183,31 +1124,21 @@ const CountReadout = ({ value, suffix, className }) => {
   );
 };
 
-/* ── Sector header ────────────────────────────────────────────────────── */
-const SectorHeader = ({ index, name, color, note }) => (
+/* ── Lane header ──────────────────────────────────────────────────────────
+   A starting block: the lane number on a blue face, the lane's name on white
+   card beside it. The note sits on the board below, not on the block. */
+const SectorHeader = ({ index, name, note }) => (
   <div>
-    {/* A machined nameplate. Depth comes from the lit top hairline and the
-        shadow it casts, not from a pattern printed across it — and from the
-        same dust as the hero, so the sections read as the same room rather
-        than as a lit plate followed by four flat ones. */}
-    <div className="relative flex items-stretch overflow-hidden rounded-unit border border-amber/20 bg-panel-1 shadow-raise">
-      {/* Four nameplates carry 44 motes between them. On a phone that is a
-          third of the page's composited layers for a band the visitor
-          scrolls past, so the plates keep their dust only where there is
-          room to see it. */}
-      <MoteField variant="plate" className="hidden sm:block" />
-      <span aria-hidden="true" className="w-1.5 shrink-0" style={{ backgroundColor: color }} />
-      <div className="flex min-w-0 flex-1 items-center gap-3 px-3 py-2.5 sm:px-4">
-        <span className="font-console text-label font-semibold tabular text-bone-faint">
-          {index}
-        </span>
-        <h2 className="min-w-0 truncate font-console text-lede font-bold uppercase tracking-console text-bone sm:text-title">
-          {name}
-        </h2>
-      </div>
+    <div className="inline-flex max-w-full items-stretch overflow-hidden rounded-unit bg-paper-2 shadow-raise">
+      <span className="flex w-11 shrink-0 items-center justify-center bg-paint font-display text-title font-extrabold tabular text-paper-2">
+        {index}
+      </span>
+      <h2 className="min-w-0 truncate px-4 py-2.5 font-display text-title font-extrabold leading-none text-ink">
+        {name}
+      </h2>
     </div>
     {note && (
-      <p className="mt-2.5 max-w-2xl font-read text-body leading-6 text-bone-faint">{note}</p>
+      <p className="mt-3 max-w-2xl font-read text-body leading-6 text-ink-soft">{note}</p>
     )}
   </div>
 );
@@ -1221,8 +1152,8 @@ const SectorHeader = ({ index, name, color, note }) => (
 const ExperienceLog = ({ items, channel, caption, markCurrent = false }) => {
   if (!items?.length) {
     return (
-      <div className="rounded-unit border border-amber/20 bg-panel-1 px-4 py-5">
-        <p className="font-console text-label uppercase tracking-console text-bone-faint">
+      <div className="rounded-unit border border-ink/15 bg-paper-1 px-4 py-5">
+        <p className="font-stamp text-label uppercase tracking-stamp text-ink-faint">
           No records on this channel yet.
         </p>
       </div>
@@ -1230,53 +1161,52 @@ const ExperienceLog = ({ items, channel, caption, markCurrent = false }) => {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-unit border border-amber/20 shadow-plate">
-      <FeedSweep armed />
-      <div className="flex items-center justify-between gap-3 border-b border-amber/15 bg-panel-3 px-3 py-2 sm:px-4">
+    <div className="relative origin-bottom animate-pop-up overflow-hidden rounded-unit border border-ink/15 shadow-plate">
+      <div className="flex items-center justify-between gap-3 border-b border-ink/15 bg-paper-3 px-3 py-2 sm:px-4">
         <span className="flex items-center gap-2">
           <span
             aria-hidden="true"
             className="h-1.5 w-1.5 shrink-0"
             style={{ backgroundColor: channel }}
           />
-          <span className="con-label-wide text-legend text-bone-soft">{caption}</span>
+          <span className="stamp-label-wide text-legend text-ink-soft">{caption}</span>
         </span>
         <CountReadout
           value={items.length}
           suffix={items.length === 1 ? "record" : "records"}
-          className="font-console text-legend tabular uppercase tracking-console text-bone-faint"
+          className="font-stamp text-legend tabular uppercase tracking-stamp text-ink-faint"
         />
       </div>
 
-      <ol className="bg-panel-1">
+      <ol className="bg-paper-1">
         {items.map((item, index) => (
           <li
             key={`${item.company}-${item.role}`}
-            className="border-t border-amber/12 first:border-t-0"
+            className="border-t border-ink/15 first:border-t-0"
           >
             <div className="grid gap-2 px-3 py-4 sm:px-4 md:grid-cols-[9rem_minmax(0,1fr)] md:gap-6">
               <div className="min-w-0 md:pt-0.5">
-                <span className="block font-console text-legend uppercase tracking-console text-bone-faint">
+                <span className="block font-stamp text-legend uppercase tracking-stamp text-ink-faint">
                   {item.date}
                 </span>
                 {markCurrent && index === 0 && (
-                  <span className="mt-2 hidden font-console text-micro uppercase tracking-console text-amber md:inline-block">
-                    Current post
+                  <span className="mt-2 hidden font-stamp text-micro uppercase tracking-stamp text-paint-dim md:inline-block">
+                    Current role
                   </span>
                 )}
               </div>
 
               <div className="min-w-0">
-                <h3 className="font-console text-body font-bold uppercase leading-tight tracking-console text-bone">
+                <h3 className="font-display text-title font-extrabold leading-tight text-ink">
                   {item.company}
                 </h3>
-                <p className="mt-1.5 font-console text-label font-semibold uppercase tracking-console text-amber-dim">
+                <p className="mt-1.5 font-stamp text-label font-semibold uppercase tracking-stamp text-paint-dim">
                   {item.role}
                   {markCurrent && index === 0 && (
-                    <span className="text-amber md:hidden"> · Current post</span>
+                    <span className="text-paint-dim md:hidden"> · Current role</span>
                   )}
                 </p>
-                <p className="mt-3 max-w-[68ch] font-read text-body leading-[1.7] text-bone/85">
+                <p className="mt-3 max-w-[68ch] font-read text-body leading-[1.7] text-ink/85">
                   {item.summary}
                 </p>
                 {item.skills?.length > 0 && (
@@ -1292,15 +1222,14 @@ const ExperienceLog = ({ items, channel, caption, markCurrent = false }) => {
 };
 
 /* ── Tags ─────────────────────────────────────────────────────────────────
-   One treatment, used everywhere a tag appears. Uniform on purpose: see the
-   note on MODULE_CHANNELS. A tag is a label, and this one is legible without
-   a key. */
+   One treatment, used everywhere a tag appears. Uniform on purpose: a tag is
+   a label, and this one is legible without a key. */
 const TagRow = ({ tags, className }) => (
   <div className={cn("flex flex-wrap gap-1.5", className)}>
     {tags.map((tag) => (
       <span
         key={tag}
-        className="border border-amber/20 bg-panel-2 px-1.5 py-0.5 font-console text-micro font-semibold uppercase tracking-console text-bone-soft"
+        className="border border-ink/15 bg-paper-2 px-1.5 py-0.5 font-stamp text-micro font-semibold uppercase tracking-stamp text-ink-soft"
       >
         {tag}
       </span>
@@ -1311,7 +1240,7 @@ const TagRow = ({ tags, className }) => (
 const FormField = ({ label, htmlFor, children, className }) => (
   <div className={cn("space-y-1.5", className)}>
     <label
-      className="block font-console text-legend font-bold uppercase tracking-console-wide text-bone-soft"
+      className="block font-stamp text-legend font-bold uppercase tracking-stamp-wide text-ink-soft"
       htmlFor={htmlFor}
     >
       {label}
@@ -1321,20 +1250,20 @@ const FormField = ({ label, htmlFor, children, className }) => (
 );
 
 const LoadingStateCard = ({ label, message }) => (
-  <div className="mt-5 overflow-hidden rounded-unit border border-amber/20">
-    <div role="status" aria-label={label} className="crt flex items-center gap-2.5 px-4 py-3.5">
-      <span aria-hidden="true" className="h-2 w-2 shrink-0 animate-lamp-pulse bg-amber" />
-      <span className="phosphor text-label uppercase tracking-console">{message}</span>
+  <div className="mt-5 overflow-hidden rounded-unit border border-ink/15">
+    <div role="status" aria-label={label} className="corrugated flex items-center gap-2.5 px-4 py-3.5">
+      <span aria-hidden="true" className="h-2 w-2 shrink-0 animate-dot-pulse bg-paint" />
+      <span className="stamped text-label uppercase tracking-stamp">{message}</span>
     </div>
   </div>
 );
 
 const ErrorStateCard = ({ message, retryLabel, onRetry }) => (
-  <div className="mt-5 overflow-hidden rounded-unit border border-blood/60">
-    <div className="flex flex-col gap-3 bg-blood/12 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
+  <div className="mt-5 overflow-hidden rounded-unit border border-flag/60">
+    <div className="flex flex-col gap-3 bg-flag/12 px-4 py-3.5 sm:flex-row sm:items-center sm:justify-between">
       <div className="flex items-center gap-2.5">
-        <span aria-hidden="true" className="h-2 w-2 shrink-0 animate-lamp-pulse bg-blood" />
-        <span className="font-console text-label font-semibold uppercase tracking-console text-blood">
+        <span aria-hidden="true" className="h-2 w-2 shrink-0 animate-dot-pulse bg-flag" />
+        <span className="font-stamp text-label font-semibold uppercase tracking-stamp text-flag">
           {message}
         </span>
       </div>
@@ -1359,14 +1288,14 @@ const CertificationLogo = ({ issuer, iconName, className }) => {
   return (
     <div
       className={cn(
-        "flex size-11 shrink-0 items-center justify-center border border-amber/25 bg-void-deep",
+        "flex size-11 shrink-0 items-center justify-center border border-ink/15 bg-recess",
         className
       )}
     >
       {Icon ? (
-        <Icon aria-label={`${issuer} logo`} className="size-6 text-amber" />
+        <Icon aria-label={`${issuer} logo`} className="size-6 text-paint-dim" />
       ) : (
-        <span aria-hidden="true" className="font-console text-sm font-bold text-bone-soft">
+        <span aria-hidden="true" className="font-stamp text-sm font-bold text-ink-soft">
           {issuer?.slice(0, 1) || "C"}
         </span>
       )}
@@ -1413,8 +1342,8 @@ const CredentialRecords = ({
 
   if (!selected) {
     return (
-      <div className="mt-5 rounded-unit border border-amber/20 bg-panel-1 px-4 py-5">
-        <p className="font-console text-label uppercase tracking-console text-bone-faint">
+      <div className="mt-5 rounded-unit border border-ink/15 bg-paper-1 px-4 py-5">
+        <p className="font-stamp text-label uppercase tracking-stamp text-ink-faint">
           No credentials on file yet.
         </p>
       </div>
@@ -1431,16 +1360,15 @@ const CredentialRecords = ({
        instead. */
     <div className="mt-5 grid gap-4 lg:h-80 lg:grid-cols-[minmax(0,1.25fr)_minmax(17rem,0.75fr)] lg:items-stretch">
       {/* The record under examination, with its authentication seal. */}
-      <div className="relative flex min-h-0 flex-col overflow-hidden rounded-unit border border-amber/25 bg-panel-1 shadow-plate">
-        <FeedSweep armed />
-        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-amber/15 px-4 py-3 sm:px-5">
-          <span className="font-console text-legend font-bold uppercase tracking-console-wide text-bone-soft">
+      <div className="relative flex min-h-0 flex-col overflow-hidden rounded-unit border border-ink/15 bg-paper-1 shadow-plate">
+        <div className="flex shrink-0 items-start justify-between gap-3 border-b border-ink/15 px-4 py-3 sm:px-5">
+          <span className="font-stamp text-legend font-bold uppercase tracking-stamp-wide text-ink-soft">
             Credential record
           </span>
           <span
             className={cn(
-              "seal animate-reticle-snap px-2 py-0.5 text-legend font-bold",
-              isExpired ? "text-bone-faint" : "text-amber"
+              "seal animate-stamp-strike px-2 py-0.5 text-legend font-bold",
+              isExpired ? "text-ink-faint" : "text-paint-dim"
             )}
           >
             {isExpired ? "Lapsed" : "Authenticated"}
@@ -1452,20 +1380,20 @@ const CredentialRecords = ({
             <CertificationLogo issuer={selected.issuer} iconName={selected.iconName} />
             <div className="min-w-0">
               <h3
-                className="font-console text-body font-bold uppercase leading-snug tracking-console text-bone"
+                className="font-display text-title font-extrabold leading-snug text-ink"
                 title={selected.title}
               >
                 {selected.title}
               </h3>
-              <p className="mt-1.5 font-console text-label font-semibold uppercase tracking-console text-amber-dim">
+              <p className="mt-1.5 font-stamp text-label font-semibold uppercase tracking-stamp text-paint-dim">
                 {selected.issuer}
               </p>
             </div>
           </div>
 
-          <p className="font-read text-body leading-[1.7] text-bone/85">{selected.description}</p>
+          <p className="font-read text-body leading-[1.7] text-ink/85">{selected.description}</p>
 
-          <dl className="grid gap-3 border-t border-amber/15 pt-3.5 sm:grid-cols-3">
+          <dl className="grid gap-3 border-t border-ink/15 pt-3.5 sm:grid-cols-3">
             <RecordField label="Issued" value={selected.issuedOn || "Not specified"} />
             <RecordField label="Expires" value={selected.expiresOn ? selected.expiresOn : "No expiry"} />
             <RecordField label="Credential ID" value={selected.credentialId || "Not listed"} />
@@ -1490,16 +1418,16 @@ const CredentialRecords = ({
       </div>
 
       {/* The index. */}
-      <div className="flex min-h-0 flex-col overflow-hidden rounded-unit border border-amber/20 shadow-plate">
-        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-amber/15 bg-panel-3 px-3 py-2">
-          <span className="con-label-wide text-micro text-bone-soft">Index</span>
+      <div className="flex min-h-0 flex-col overflow-hidden rounded-unit border border-ink/15 shadow-plate">
+        <div className="flex shrink-0 items-center justify-between gap-2 border-b border-ink/15 bg-paper-3 px-3 py-2">
+          <span className="stamp-label-wide text-micro text-ink-soft">Index</span>
           <CountReadout
             value={sortedCertifications.length}
             suffix="on file"
-            className="font-console text-micro tabular uppercase tracking-console text-bone-faint"
+            className="font-stamp text-micro tabular uppercase tracking-stamp text-ink-faint"
           />
         </div>
-        <div className="max-h-[22rem] min-h-0 flex-1 space-y-1.5 overflow-y-auto overscroll-contain bg-panel-1 p-2">
+        <div className="max-h-[22rem] min-h-0 flex-1 space-y-1.5 overflow-y-auto overscroll-contain bg-paper-1 p-2">
           {sortedCertifications.map((certification) => {
             const isSelected = certification.title === selected.title;
             const rowExpired = certification.status === "expired";
@@ -1511,8 +1439,8 @@ const CredentialRecords = ({
                 className={cn(
                   "flex w-full items-start gap-2.5 border p-2.5 text-left transition-colors",
                   isSelected
-                    ? "border-amber bg-amber/12"
-                    : "border-amber/15 bg-panel-2 hover:border-amber/45 hover:bg-panel-3"
+                    ? "border-paint bg-paint/12"
+                    : "border-ink/15 bg-paper-2 hover:border-ink/40 hover:bg-paper-3"
                 )}
                 onClick={() => onSelect(certification.title)}
               >
@@ -1523,7 +1451,7 @@ const CredentialRecords = ({
                 />
                 <span className="min-w-0 flex-1">
                   <span
-                    className="block truncate font-console text-label font-bold uppercase tracking-console text-bone"
+                    className="block truncate font-stamp text-label font-bold uppercase tracking-stamp text-ink"
                     title={certification.title}
                   >
                     {certification.title}
@@ -1531,9 +1459,9 @@ const CredentialRecords = ({
                   <span className="mt-1.5 flex items-center gap-1.5">
                     <span
                       aria-hidden="true"
-                      className={cn("h-1.5 w-1.5", rowExpired ? "bg-bone-faint" : "bg-amber")}
+                      className={cn("h-1.5 w-1.5", rowExpired ? "bg-ink-faint" : "bg-paint")}
                     />
-                    <span className="truncate font-console text-micro uppercase tracking-console text-bone-faint">
+                    <span className="truncate font-stamp text-micro uppercase tracking-stamp text-ink-faint">
                       {certification.issuer} · {rowExpired ? "Lapsed" : "Valid"}
                     </span>
                   </span>
@@ -1549,10 +1477,10 @@ const CredentialRecords = ({
 
 const RecordField = ({ label, value }) => (
   <div className="min-w-0">
-    <dt className="font-console text-micro font-bold uppercase tracking-console-wide text-bone-faint">
+    <dt className="font-stamp text-micro font-bold uppercase tracking-stamp-wide text-ink-faint">
       {label}
     </dt>
-    <dd className="mt-1 break-words font-console text-data font-semibold uppercase tracking-console text-bone">
+    <dd className="mt-1 break-words font-stamp text-data font-semibold uppercase tracking-stamp text-ink">
       {value}
     </dd>
   </div>
@@ -1560,34 +1488,34 @@ const RecordField = ({ label, value }) => (
 
 /* ── A source record ──────────────────────────────────────────────────── */
 const SourceRecord = ({ project, onOpenArchive, onExternal }) => (
-  <article className="group/record flex h-full flex-col overflow-hidden rounded-unit border border-amber/20 shadow-plate transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-amber/40 hover:shadow-lift">
-    <div className="flex flex-1 flex-col bg-panel-1">
+  <article className="group/record flex h-full flex-col overflow-hidden rounded-unit border border-ink/15 shadow-plate transition-[transform,box-shadow,border-color] duration-200 ease-out hover:-translate-y-0.5 hover:border-ink/40 hover:shadow-lift">
+    <div className="flex flex-1 flex-col bg-paper-1">
       <div className="flex-1 px-4 pt-4">
-        <h3 className="font-console text-body font-bold uppercase leading-snug tracking-console text-bone">
+        <h3 className="font-display text-title font-extrabold leading-snug text-ink">
           {project.title}
         </h3>
-        <p className="mt-2.5 font-read text-body leading-[1.7] text-bone/85">
+        <p className="mt-2.5 font-read text-body leading-[1.7] text-ink/85">
           {project.description || "Pinned GitHub repository."}
         </p>
 
         {project.tags?.length > 0 && <TagRow tags={project.tags} className="mt-3.5" />}
       </div>
 
-      <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] gap-px border-t border-amber/15 bg-amber/15">
+      <div className="mt-4 grid grid-cols-[minmax(0,1fr)_auto] gap-px border-t border-ink/15 bg-paint/15">
         <button
           type="button"
           onClick={onOpenArchive}
-          className="flex items-center justify-center gap-1.5 bg-panel-2 px-3 py-2.5 font-console text-legend font-semibold uppercase tracking-console text-bone transition-colors hover:bg-amber/20 hover:text-amber"
+          className="flex items-center justify-center gap-1.5 bg-paper-2 px-3 py-2.5 font-stamp text-legend font-semibold uppercase tracking-stamp text-ink transition-colors hover:bg-paint/20 hover:text-paint-dim"
         >
           Open README
         </button>
-        <div className="flex gap-px bg-amber/15">
+        <div className="flex gap-px bg-paint/15">
           <a
             href={project.url}
             target="_blank"
             rel="noreferrer"
             aria-label={`${project.title} on GitHub`}
-            className="flex items-center justify-center bg-panel-2 px-3 py-2.5 text-bone-soft transition-colors hover:bg-panel-3 hover:text-amber"
+            className="flex items-center justify-center bg-paper-2 px-3 py-2.5 text-ink-soft transition-colors hover:bg-paper-3 hover:text-paint-dim"
             onClick={onExternal}
           >
             <IconBrandGithubFilled size={14} className="stroke-none" aria-hidden="true" />
@@ -1598,7 +1526,7 @@ const SourceRecord = ({ project, onOpenArchive, onExternal }) => (
               target="_blank"
               rel="noreferrer"
               aria-label={`${project.title} website`}
-              className="flex items-center justify-center bg-panel-2 px-3 py-2.5 text-bone-soft transition-colors hover:bg-panel-3 hover:text-amber"
+              className="flex items-center justify-center bg-paper-2 px-3 py-2.5 text-ink-soft transition-colors hover:bg-paper-3 hover:text-paint-dim"
               onClick={onExternal}
             >
               <IconExternalLink size={14} aria-hidden="true" />

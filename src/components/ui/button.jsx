@@ -5,29 +5,27 @@ import { Slot } from "radix-ui"
 import { cn } from "@/lib/utils"
 
 /**
- * Console controls. Machined faces with a hard edge, letterspaced console
- * caps, and a press that physically sinks. Amber is the live actuator; the
- * rest are unlit plate.
+ * Controls are tabs of card with a hard shadow under them. Pressing one
+ * pushes it down onto the sheet: it travels the depth of its shadow and the
+ * shadow goes. Pool blue is the primary action; the rest are white card.
  */
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center gap-1.5 rounded-unit border font-console text-label font-semibold uppercase tracking-console whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] duration-150 outline-none select-none disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=\'size-\'])]:size-3.5",
+  "group/button inline-flex shrink-0 items-center justify-center gap-1.5 rounded-unit border font-stamp text-label font-semibold uppercase tracking-stamp whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] duration-150 outline-none select-none disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=\'size-\'])]:size-3.5",
   {
     variants: {
       variant: {
-        // The lit actuator.
         default:
-          "border-amber/70 bg-amber text-[#17110A] shadow-raise hover:bg-[#FFBE55] hover:border-amber active:translate-y-px active:shadow-well",
-        // Unlit machined plate.
+          "border-transparent bg-paint text-paper-2 shadow-tab-paint hover:bg-paint-dim active:translate-y-[3px] active:shadow-none",
         outline:
-          "border-amber/25 bg-panel-3 text-bone shadow-raise hover:bg-panel-4 hover:border-amber/50 hover:text-amber active:translate-y-px active:shadow-well",
+          "border-transparent bg-paper-2 text-ink shadow-tab hover:text-paint-dim active:translate-y-[3px] active:shadow-none",
         secondary:
-          "border-amber/20 bg-panel-2 text-bone-soft hover:bg-panel-3 hover:border-amber/40 hover:text-bone active:translate-y-px",
+          "border-ink/15 bg-paper-3 text-ink-soft hover:bg-paper-4 hover:text-ink active:translate-y-px",
         ghost:
-          "border-transparent text-bone-soft hover:bg-amber/10 hover:text-amber active:translate-y-px",
+          "border-transparent text-ink-soft hover:bg-paint/10 hover:text-paint-dim active:translate-y-px",
         destructive:
-          "border-blood/70 bg-blood/15 text-blood hover:bg-blood/30 hover:text-[#E8594D] active:translate-y-px",
+          "border-flag/70 bg-flag/10 text-flag hover:bg-flag/20 active:translate-y-px",
         link:
-          "border-transparent text-amber underline-offset-4 hover:underline",
+          "border-transparent text-paint-dim underline-offset-4 hover:underline",
       },
       size: {
         default: "h-9 px-3",

@@ -29,10 +29,10 @@ const Toaster = ({
       }}
       style={
         {
-          "--normal-bg": "var(--panel-2)",
-          "--normal-text": "var(--bone)",
-          "--normal-border": "rgba(242, 169, 59, 0.3)",
-          "--border-radius": "2px"
+          "--normal-bg": "var(--paper-2)",
+          "--normal-text": "var(--ink)",
+          "--normal-border": "rgba(34, 39, 43, 0.15)",
+          "--border-radius": "3px"
         }
       }
       toastOptions={{

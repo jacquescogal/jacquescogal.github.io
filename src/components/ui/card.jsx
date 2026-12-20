@@ -3,7 +3,7 @@ import * as React from "react"
 import { cn } from "@/lib/utils"
 
 /**
- * A record on the console: machined plate, warm hairline, hard corners.
+ * A sheet of white card lying on the board.
  */
 function Card({
   className,
@@ -15,7 +15,7 @@ function Card({
       data-slot="card"
       data-size={size}
       className={cn(
-        "plate group/card flex flex-col gap-4 overflow-hidden rounded-unit py-4 text-sm data-[size=sm]:gap-3 data-[size=sm]:py-3",
+        "cutout group/card flex flex-col gap-4 overflow-hidden rounded-unit py-4 text-sm data-[size=sm]:gap-3 data-[size=sm]:py-3",
         className
       )}
       {...props} />
@@ -39,7 +39,7 @@ function CardTitle({ className, ...props }) {
     <div
       data-slot="card-title"
       className={cn(
-        "font-console text-body font-bold uppercase leading-snug tracking-console text-bone",
+        "font-display text-title font-extrabold leading-snug text-ink",
         className
       )}
       {...props} />
@@ -50,7 +50,7 @@ function CardDescription({ className, ...props }) {
   return (
     <div
       data-slot="card-description"
-      className={cn("text-sm leading-6 text-bone-soft", className)}
+      className={cn("text-sm leading-6 text-ink-soft", className)}
       {...props} />
   );
 }
@@ -78,7 +78,7 @@ function CardFooter({ className, ...props }) {
     <div
       data-slot="card-footer"
       className={cn(
-        "mt-auto flex items-center border-t border-amber/15 bg-panel-2 p-4 group-data-[size=sm]/card:p-3",
+        "mt-auto flex items-center border-t border-ink/15 bg-paper-2 p-4 group-data-[size=sm]/card:p-3",
         className
       )}
       {...props} />

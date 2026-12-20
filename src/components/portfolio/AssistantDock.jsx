@@ -17,7 +17,6 @@ import {
 } from "@/components/ui/sheet";
 import { Textarea } from "@/components/ui/textarea";
 import { BoardShell, BoardRow } from "./ServiceBoard";
-import { MoteField } from "./Atmosphere";
 import { cn } from "@/lib/utils";
 import remarkGfm from "remark-gfm";
 import {
@@ -76,7 +75,7 @@ const markdownComponents = {
   code: ({ inline, ...props }) => (
     <code
       className={cn(
-        "break-words rounded-unit border border-amber/20 bg-void-deep px-1 py-0.5 font-console text-[0.78em] text-amber [overflow-wrap:anywhere]",
+        "break-words rounded-unit border border-ink/15 bg-recess px-1 py-0.5 font-stamp text-[0.78em] text-paint-dim [overflow-wrap:anywhere]",
         !inline && "block whitespace-pre-wrap p-2"
       )}
       {...props}
@@ -84,12 +83,12 @@ const markdownComponents = {
   ),
   pre: ({ ...props }) => (
     <pre
-      className="my-2 overflow-x-auto rounded-unit border border-amber/20 bg-void-deep p-2 font-console text-data text-bone/85 [&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-inherit"
+      className="my-2 overflow-x-auto rounded-unit border border-ink/15 bg-recess p-2 font-stamp text-data text-ink/85 [&_code]:border-0 [&_code]:bg-transparent [&_code]:p-0 [&_code]:text-inherit"
       {...props}
     />
   ),
   blockquote: ({ ...props }) => (
-    <blockquote className="my-1.5 border-l-2 border-amber pl-3" {...props} />
+    <blockquote className="my-1.5 border-l-2 border-paint pl-3" {...props} />
   ),
 };
 
@@ -98,7 +97,7 @@ const MessageMarkdown = ({ children, className, tone = "default" }) => (
     className={cn(
       "space-y-1 break-words [overflow-wrap:anywhere]",
       tone === "inverse" &&
-        "[&_code]:border-amber/25 [&_code]:bg-amber/10 [&_code]:text-amber [&_a]:text-amber",
+        "[&_code]:border-ink/15 [&_code]:bg-paint/10 [&_code]:text-paint-dim [&_a]:text-paint-dim",
       className
     )}
   >
@@ -151,12 +150,7 @@ const AssistantDock = ({ hideMobileTrigger = false, onNavigate, onOpenProject, o
             )}
             onClick={() => setSheetOpen(true)}
           >
-            <span
-              aria-hidden="true"
-              className="flex size-4 items-center justify-center border-2 border-[#17110A]"
-            >
-              <span className="size-1.5 bg-[#17110A]" />
-            </span>
+            <span aria-hidden="true" className="size-2 rounded-full bg-paper-2" />
             Ask Jacques AI
           </SheetTrigger>
         )}
@@ -330,21 +324,21 @@ const AssistantPanel = ({ onNavigate, onOpenProject, onAchievement, onClose }) =
   };
 
   return (
-    <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-unit border border-amber/20 bg-panel-1">
-      {/* The interchange's own nameplate. */}
-      <div className="flex shrink-0 items-center gap-2.5 border-b border-amber/20 bg-panel-3 px-3 py-2.5">
+    <div className="flex h-full min-h-0 flex-col overflow-hidden rounded-unit bg-paper-1 shadow-plate">
+      {/* The lane's own starting block. */}
+      <div className="flex shrink-0 items-center gap-2.5 border-b border-ink/15 bg-paper-3 px-3 py-2.5">
         <span
           aria-hidden="true"
-          className="flex size-6 shrink-0 items-center justify-center border-2 border-amber bg-void-deep"
+          className="flex size-7 shrink-0 items-center justify-center rounded-unit bg-paint shadow-raise"
         >
-          <span className="size-2 animate-lamp-pulse bg-amber" />
+          <span className="size-2 animate-dot-pulse rounded-full bg-paper-2" />
         </span>
         <div className="min-w-0 flex-1">
-          <div className="truncate font-console text-caption font-bold uppercase tracking-console text-bone">
+          <div className="truncate font-display text-lede font-extrabold leading-tight text-ink">
             Jacques AI
           </div>
-          <div className="truncate font-console text-micro uppercase tracking-console text-bone-faint">
-            Analysis engine · all modules
+          <div className="truncate font-stamp text-micro uppercase tracking-stamp text-ink-faint">
+            Answers from the source material
           </div>
         </div>
         {onClose && (
@@ -356,26 +350,19 @@ const AssistantPanel = ({ onNavigate, onOpenProject, onAchievement, onClose }) =
       </div>
 
       <div className="grid min-h-0 flex-1 grid-rows-[minmax(0,1fr)_auto] gap-2.5 p-2.5">
-        {/* The transcript. Question slips are enamel; answers are printed on
-            information-panel stock, because answers are the evidence. */}
-        {/* A quiet recessed well, not moquette: this field is tall and holds
-            running text, so the woven pattern belongs on the diagram band
-            instead, where it is a decorative surface rather than a backdrop. */}
+        {/* The transcript: a shallow tray cut into the card, with each
+            message a slip of card lying in it. */}
         <div
           ref={chatHistoryRef}
-          className="relative min-h-0 overflow-y-auto overscroll-contain rounded-unit border border-amber/15 bg-void-deep shadow-well"
+          className="relative min-h-0 overflow-y-auto overscroll-contain rounded-unit border border-ink/15 bg-recess shadow-well"
         >
-          {/* The engine's well is the tallest empty surface on the page. Dust
-              in it is the same room, and it stops a waiting transcript from
-              reading as a dead panel. */}
-          <MoteField variant="dock" />
           <div className="relative space-y-2.5 p-2.5">
             {!chatHistory.some((entry) => entry.entity === "USER") && !streamState.started && (
-              <div className="rounded-unit border border-amber/20 bg-panel-2 px-3 py-2.5">
-                <div className="font-console text-micro font-bold uppercase tracking-console-wide text-bone-faint">
-                  Query interface
+              <div className="rounded-unit border border-ink/15 bg-paper-2 px-3 py-2.5">
+                <div className="font-stamp text-micro font-bold uppercase tracking-stamp-wide text-ink-faint">
+                  Ask away
                 </div>
-                <p className="mt-2 font-read text-body leading-[1.7] text-bone/85">
+                <p className="mt-2 font-read text-body leading-[1.7] text-ink/85">
                   Ask about experience, projects, or fit. Answers are retrieved from the
                   real repositories and credentials on this site, and the section holding
                   the evidence is marked when the answer arrives.
@@ -409,7 +396,7 @@ const AssistantPanel = ({ onNavigate, onOpenProject, onAchievement, onClose }) =
               <IconEraser />
               Clear
             </Button>
-            <span className="font-console text-legend tabular text-bone-faint">
+            <span className="font-stamp text-legend tabular text-ink-faint">
               {message.length}/{MAX_CHAT_MESSAGE_LENGTH}
             </span>
           </div>
@@ -453,9 +440,9 @@ const AssistantPanel = ({ onNavigate, onOpenProject, onAchievement, onClose }) =
 };
 
 /**
- * The assistant's stages, on the board they always were. An SSE stream of
- * processing stages is structurally a departure board: rows that update in
- * place as real state changes, with a lamp per row.
+ * The assistant's stages as a short checklist. An SSE stream of processing
+ * stages is rows that update in place as real state changes, with a marker
+ * per row.
  */
 const AssistantStreamingMessage = ({ streamState }) => {
   const activeStageIndex = STREAM_STAGES.findIndex((stage) => stage.key === streamState.activeStage);
@@ -468,14 +455,14 @@ const AssistantStreamingMessage = ({ streamState }) => {
       {streamState.collapsed ? (
         <div
           data-stream-collapsed-stage
-          className="crt flex items-center gap-2.5 rounded-unit border border-amber/20 px-2.5 py-1.5"
+          className="corrugated flex items-center gap-2.5 rounded-unit border border-ink/15 px-2.5 py-1.5"
         >
           <span
             data-stream-stage-dot
             aria-hidden="true"
-            className="h-2 w-2 shrink-0 animate-lamp-pulse bg-amber"
+            className="h-2 w-2 shrink-0 animate-dot-pulse bg-paint"
           />
-          <span className="phosphor text-label uppercase tracking-console">
+          <span className="stamped text-label uppercase tracking-stamp">
             {activeStageLabel}
           </span>
         </div>
@@ -485,7 +472,7 @@ const AssistantStreamingMessage = ({ streamState }) => {
             {visibleStages.map((stage) => {
               const isActive = stage.key === streamState.activeStage;
               return (
-                // Every visible stage keeps its own lamp, so the whole route
+                // Every visible stage keeps its own marker, so the whole route
                 // the request has travelled stays readable, not just the tip.
                 <BoardRow
                   key={stage.key}
@@ -501,7 +488,7 @@ const AssistantStreamingMessage = ({ streamState }) => {
         </BoardShell>
       )}
       {streamState.message && (
-        <div className="animate-phosphor-in rounded-unit border border-amber/20 bg-panel-2 px-3 py-2.5 font-read text-body leading-[1.7] text-bone/90">
+        <div className="animate-paper-in rounded-unit bg-paper-2 px-3 py-2.5 shadow-raise font-read text-body leading-[1.7] text-ink/90">
           <MessageMarkdown>{streamState.message}</MessageMarkdown>
         </div>
       )}
@@ -512,17 +499,17 @@ const AssistantStreamingMessage = ({ streamState }) => {
 const AssistantMessage = ({ chatMessage, onNavigate, onOpenProject, onAchievement }) => {
   if (chatMessage.entity === "SYSTEM") {
     return (
-      <div className="rounded-unit border border-blood/50 bg-blood/12 px-2.5 py-2">
+      <div className="rounded-unit border border-flag/50 bg-flag/12 px-2.5 py-2">
         <div className="mb-1 flex items-center gap-2">
           <span
             aria-hidden="true"
-            className="h-1.5 w-1.5 shrink-0 animate-lamp-pulse bg-blood"
+            className="h-1.5 w-1.5 shrink-0 animate-dot-pulse bg-flag"
           />
-          <span className="font-console text-micro font-bold uppercase tracking-console-wide text-blood">
-            Signal fault
+          <span className="font-stamp text-micro font-bold uppercase tracking-stamp-wide text-flag">
+            Something went wrong
           </span>
         </div>
-        <div className="break-words font-console text-data leading-5 text-blood/90 [overflow-wrap:anywhere]">
+        <div className="break-words font-stamp text-data leading-5 text-flag/90 [overflow-wrap:anywhere]">
           <MessageMarkdown tone="inverse">{chatMessage.message}</MessageMarkdown>
         </div>
       </div>
@@ -531,18 +518,18 @@ const AssistantMessage = ({ chatMessage, onNavigate, onOpenProject, onAchievemen
 
   if (chatMessage.entity === "USER") {
     return (
-      <div className="ml-auto max-w-[88%] rounded-unit border border-amber/30 bg-panel-3 px-3 py-2 font-console text-caption leading-[1.6] text-bone">
+      <div className="ml-auto max-w-[88%] rounded-unit bg-paint px-3 py-2 font-stamp text-caption leading-[1.6] text-paper-2 shadow-raise">
         <MessageMarkdown tone="inverse">{chatMessage.message}</MessageMarkdown>
       </div>
     );
   }
 
   return (
-    <div className="mr-auto max-w-[92%] animate-phosphor-in rounded-unit border border-amber/20 bg-panel-2 px-3 py-2.5 font-read text-body leading-[1.7] text-bone/90">
+    <div className="mr-auto max-w-[92%] animate-paper-in rounded-unit bg-paper-2 shadow-raise px-3 py-2.5 font-read text-body leading-[1.7] text-ink/90">
       <MessageMarkdown>{chatMessage.message}</MessageMarkdown>
       {chatMessage.links?.length > 0 && (
-        <div className="mt-3 border-t border-amber/20 pt-2.5">
-          <div className="mb-1.5 font-console text-micro font-bold uppercase tracking-console-wide text-amber-dim">
+        <div className="mt-3 border-t border-ink/15 pt-2.5">
+          <div className="mb-1.5 font-stamp text-micro font-bold uppercase tracking-stamp-wide text-paint-dim">
             Route to evidence
           </div>
           <div className="flex flex-wrap gap-1.5">

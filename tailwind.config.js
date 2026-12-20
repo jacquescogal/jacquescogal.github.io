@@ -7,73 +7,62 @@ module.exports = {
   theme: {
     extend: {
       fontFamily: {
-        // Console faces. Martian Mono is squarish and slightly extended — the
-        // Eurostile lineage a forensic terminal wants — and carries display,
-        // labels, and data. Archivo carries anything meant to be read at length.
+        // Three faces, three jobs. Bricolage Grotesque is the cut-card
+        // lettering: heavy, slightly irregular, set with a soft shadow so
+        // titles read as letters standing off the board. Martian Mono is the
+        // drafting label. Archivo carries anything read at length.
         'sans': ['"Archivo Variable"', 'Archivo', 'system-ui', 'sans-serif'],
         'read': ['"Archivo Variable"', 'Archivo', 'system-ui', 'sans-serif'],
-        'console': ['"Martian Mono Variable"', '"Martian Mono"', 'ui-monospace', 'monospace'],
+        'display': ['"Bricolage Grotesque Variable"', '"Bricolage Grotesque"', '"Archivo Variable"', 'system-ui', 'sans-serif'],
+        'stamp': ['"Martian Mono Variable"', '"Martian Mono"', 'ui-monospace', 'monospace'],
         'mono': ['"Martian Mono Variable"', '"Martian Mono"', 'ui-monospace', 'monospace'],
       },
       colors: {
-        // Warm near-black. Tungsten and smoke, never blue-black, never pure #000.
-        //
-        // The ramp is wider than it looks. The first cut put the page field at
-        // #0B0907 and panels at #14100C — close enough that no panel read as an
-        // object sitting on anything, and a stripe pattern was doing the whole
-        // job of separating planes. The field drops, the panels lift, and each
-        // step is a real perceptual move (~0.045 OKLCH L) rather than a nudge.
-        void: {
-          DEFAULT: '#080706',
-          deep: '#040302',
+        // The base board everything stands on: warm light grey.
+        backdrop: {
+          DEFAULT: '#E6E5E1',
+          deep: '#D4D3CE',
         },
-        panel: {
-          1: '#191410',
-          2: '#221C15',
-          3: '#2D251C',
-          4: '#3A3126',
+        // A slot cut into a sheet, seen in its own shadow.
+        recess: '#E3E2DD',
+        // Card stock, lightest to heaviest. 1 and 2 are white card; 3 and 4
+        // are grey board, used for strips, header bars, and anything structural.
+        paper: {
+          1: '#FAFAF7',
+          2: '#FFFFFF',
+          3: '#ECEBE7',
+          4: '#DDDCD6',
         },
-        // Sodium-vapour phosphor: the signal colour of the whole console.
-        amber: {
-          DEFAULT: '#F2A93B',
-          dim: '#B4762A',
-          deep: '#7A4E18',
-          wash: '#3A2810',
+        // Pool blue. The only colour in the model, kept for the water, the
+        // live action, and the current state.
+        paint: {
+          DEFAULT: '#2C6E8E',
+          dim: '#235C78',
+          deep: '#1A4A62',
+          wash: '#DCEAF0',
         },
-        // The cold counterpoint — light temperature contrast, not a neon accent.
-        cold: {
-          DEFAULT: '#7FB2BF',
-          pale: '#CFE3E8',
-          deep: '#2E4A52',
+        sea: {
+          DEFAULT: '#2C6E8E',
+          mid: '#6FA3BA',
+          far: '#A9CBD9',
         },
-        blood: {
-          DEFAULT: '#C4362B',
-          dim: '#8C241C',
+        flag: {
+          DEFAULT: '#A8322A',
+          dim: '#7E241E',
         },
-        brass: {
-          DEFAULT: '#A8843C',
-          dim: '#6E5626',
+        // Grey board: the walls of the model and its cut edges.
+        board: {
+          DEFAULT: '#CFCDC6',
+          dim: '#A9A69E',
+          deep: '#86837B',
         },
-        bone: {
-          DEFAULT: '#EDE3D4',
-          soft: '#A99C8A',
-          // Lifted with the panels. At #8A7E6C this tier read 3.8:1 on the
-          // brighter plates — legible-looking and measurably not. The quiet
-          // tier stays quiet; it just stays above 4.5:1 while doing it.
-          faint: '#9A8E7A',
-        },
-        // Signal channels: six, drawn from the world's own palette so
-        // classification never breaks the room's light.
-        ch: {
-          1: '#F2A93B',
-          2: '#7FB2BF',
-          3: '#C4362B',
-          4: '#A8843C',
-          5: '#9186AE',
-          6: '#5F9E86',
+        ink: {
+          DEFAULT: '#22272B',
+          soft: '#434A50',
+          faint: '#555C62',
         },
 
-        // shadcn bridge tokens, repointed at the console.
+        // shadcn bridge tokens, repointed at the model.
         'background': 'var(--background)',
         'foreground': 'var(--foreground)',
         'card': 'var(--card)',
@@ -93,120 +82,89 @@ module.exports = {
         'input': 'var(--input)',
         'ring': 'var(--ring)',
       },
-      /* The console's type ramp. The build had drifted to 27 arbitrary sizes,
-         eight of them inside a single 0.11rem band; these are the only steps. */
+      /* The type ramp. These are the only steps. */
       fontSize: {
-        'micro':   ['0.5rem',    { lineHeight: '1.4' }],
-        'legend':  ['0.5625rem', { lineHeight: '1.4' }],
-        'label':   ['0.625rem',  { lineHeight: '1.4' }],
-        'data':    ['0.6875rem', { lineHeight: '1.5' }],
-        'caption': ['0.75rem',   { lineHeight: '1.6' }],
-        'body':    ['0.875rem',  { lineHeight: '1.75' }],
-        'lede':    ['0.9375rem', { lineHeight: '1.6' }],
-        'title':   ['1.125rem',  { lineHeight: '1.25' }],
-        'display': ['clamp(1.7rem, 6vw, 2.6rem)', { lineHeight: '1.05' }],
+        'micro':   ['0.5625rem', { lineHeight: '1.4' }],
+        'legend':  ['0.625rem',  { lineHeight: '1.4' }],
+        'label':   ['0.6875rem', { lineHeight: '1.4' }],
+        'data':    ['0.75rem',   { lineHeight: '1.5' }],
+        'caption': ['0.8125rem', { lineHeight: '1.6' }],
+        'body':    ['0.9375rem', { lineHeight: '1.7' }],
+        'lede':    ['1.0625rem', { lineHeight: '1.6' }],
+        'title':   ['1.25rem',   { lineHeight: '1.2' }],
+        'display': ['clamp(2.4rem, 7vw, 4rem)', { lineHeight: '0.95' }],
       },
       borderRadius: {
-        'unit': '2px',
+        'unit': '3px',
         'sign': '999px',
       },
       letterSpacing: {
-        'console': '0.08em',
-        'console-wide': '0.2em',
+        'stamp': '0.07em',
+        'stamp-wide': '0.18em',
       },
-      boxShadow:
-      {
-        // One light source, high and to the left. Every raised surface takes a
-        // lit hairline along its top edge and casts down-right; every recessed
-        // surface takes an inset. Fill values alone cannot separate planes this
-        // close to black — the edge cue does most of the work.
-        'plate': 'inset 0 1px 0 rgba(242,169,59,0.11), inset 1px 0 0 rgba(242,169,59,0.045), 0 2px 4px rgba(0,0,0,0.55), 0 14px 30px -10px rgba(0,0,0,0.75)',
-        'raise': '0 1px 0 rgba(242,169,59,0.08) inset, 0 6px 18px rgba(0,0,0,0.55)',
-        'well': 'inset 0 2px 10px rgba(0,0,0,0.7)',
-        'lift': '0 18px 50px rgba(0,0,0,0.7)',
+      boxShadow: {
+        // One lamp, high and to the left. Card casts a hard-edged shadow where
+        // it touches the sheet below and a soft one where it lifts away, so
+        // every shadow here is that pair: a tight offset plus a loose falloff.
+        'plate': '2px 3px 0 rgba(40,44,48,0.14), 8px 14px 22px -10px rgba(40,44,48,0.38)',
+        'raise': '1px 2px 0 rgba(40,44,48,0.16), 4px 6px 10px -6px rgba(40,44,48,0.30)',
+        'well': 'inset 1px 2px 4px rgba(40,44,48,0.22)',
+        'lift': '4px 6px 0 rgba(40,44,48,0.12), 16px 26px 36px -14px rgba(40,44,48,0.48)',
+        'tab': '0 3px 0 rgba(40,44,48,0.30)',
+        'tab-paint': '0 3px 0 #1A4A62',
       },
       keyframes: {
-        // The Esper's scan travelling down a loaded frame.
-        'scan-sweep': {
-          '0%': { transform: 'translateY(-100%)', opacity: '0' },
-          '12%': { opacity: '1' },
-          '88%': { opacity: '1' },
-          '100%': { transform: 'translateY(1400%)', opacity: '0' },
+        // A rubber stamp landing. Overshoot lives here, so the easing only
+        // needs to decelerate.
+        'stamp-strike': {
+          '0%': { transform: 'rotate(-8deg) scale(1.5)', opacity: '0' },
+          '60%': { transform: 'rotate(-8deg) scale(0.96)', opacity: '1' },
+          '100%': { transform: 'rotate(-8deg) scale(1)', opacity: '1' },
         },
-        'reticle-snap': {
-          '0%': { transform: 'scale(1.5)', opacity: '0' },
-          '60%': { transform: 'scale(0.96)', opacity: '1' },
-          '100%': { transform: 'scale(1)', opacity: '1' },
+        'paper-in': {
+          from: { opacity: '0', transform: 'translateY(6px) rotate(-0.6deg)' },
+          to: { opacity: '1', transform: 'translateY(0) rotate(0)' },
         },
-        'phosphor-in': {
-          from: { opacity: '0', transform: 'translateY(3px)' },
-          to: { opacity: '1', transform: 'translateY(0)' },
-        },
-        'lamp-pulse': {
+        'dot-pulse': {
           '0%, 100%': { opacity: '1' },
           '50%': { opacity: '0.3' },
         },
-        'node-ping': {
-          '0%': { transform: 'scale(1)', opacity: '0.9' },
-          '70%': { transform: 'scale(2.4)', opacity: '0' },
-          '100%': { transform: 'scale(2.4)', opacity: '0' },
+        // The pop-up book move: a sheet hinged at its foot standing up the
+        // moment its content arrives. Caused, never looped.
+        'pop-up': {
+          '0%': { transform: 'perspective(900px) rotateX(-58deg)', opacity: '0' },
+          '60%': { transform: 'perspective(900px) rotateX(7deg)', opacity: '1' },
+          '100%': { transform: 'perspective(900px) rotateX(0deg)', opacity: '1' },
         },
-        // Dust in the keylight. Each mote carries its own duration, delay and
-        // drift vector, so nothing beats in unison.
-        'mote': {
-          '0%': { transform: 'translate3d(0, 0, 0)', opacity: '0' },
-          '12%': { opacity: 'var(--mote-peak, 0.16)' },
-          '76%': { opacity: 'var(--mote-peak, 0.16)' },
-          '100%': {
-            transform: 'translate3d(var(--mote-dx, -14px), var(--mote-dy, -120px), 0)',
-            opacity: '0',
-          },
+        // Water on its sticks. Each strip carries its own distance and
+        // duration, so nothing in the pool moves in step.
+        'drift': {
+          '0%, 100%': { transform: 'translate3d(calc(var(--drift, 18px) * -1), 0, 0)' },
+          '50%': { transform: 'translate3d(var(--drift, 18px), 0, 0)' },
         },
-        // A single amber pass across a section the moment its feed lands.
-        // Caused, never looped: three of these per visit at most.
-        'feed-sweep': {
-          '0%': { transform: 'translateX(-100%)', opacity: '0' },
-          '18%': { opacity: '1' },
-          '82%': { opacity: '1' },
-          '100%': { transform: 'translateX(100%)', opacity: '0' },
+        // A line of code doing a lap. The text is laid out twice, so sliding
+        // it by half its width loops without a seam.
+        'swim': {
+          from: { transform: 'translate3d(0, 0, 0)' },
+          to: { transform: 'translate3d(-50%, 0, 0)' },
         },
-        // The key light breathing across the plate. Motes are small and can
-        // only ever be a texture; a soft mass this large is the thing the eye
-        // actually registers as the room being alive.
-        'light-drift': {
-          '0%, 100%': { transform: 'translate3d(-5%, 1%, 0) scale(1)', opacity: '0.5' },
-          '50%': { transform: 'translate3d(7%, -2%, 0) scale(1.14)', opacity: '1' },
-        },
-        // The analyser re-reading the frame. The sweep occupies the first fifth
-        // of the cycle and the rest is dead air, so it recurs without ever
-        // being a thing that is constantly moving.
-        'scan-repeat': {
-          '0%': { transform: 'translateY(-100%)', opacity: '0' },
-          '3%': { opacity: '1' },
-          '17%': { opacity: '1' },
-          '21%': { transform: 'translateY(1500%)', opacity: '0' },
-          '100%': { transform: 'translateY(1500%)', opacity: '0' },
-        },
-        // A readout cell coming up to power.
+        // A punched hole being filled in.
         'cell-strike': {
-          '0%': { transform: 'scaleY(0.2)', opacity: '0' },
-          '70%': { transform: 'scaleY(1.06)', opacity: '1' },
-          '100%': { transform: 'scaleY(1)', opacity: '1' },
+          '0%': { transform: 'scale(0.2)', opacity: '0' },
+          '70%': { transform: 'scale(1.15)', opacity: '1' },
+          '100%': { transform: 'scale(1)', opacity: '1' },
         },
       },
+      // Steps the default scale skips; hairlines and scrims use them.
+      opacity: { 8: '0.08', 12: '0.12', 15: '0.15', 35: '0.35', 45: '0.45', 55: '0.55', 65: '0.65', 85: '0.85' },
       animation: {
-        'scan-sweep': 'scan-sweep 2.6s linear 1',
-        // Overshoot lives in the keyframes (1.5 -> 0.96 -> 1), so the easing only
-        // needs to decelerate: a stamp strike settles, it does not wobble.
-        'reticle-snap': 'reticle-snap 260ms cubic-bezier(0.22, 1, 0.36, 1) both',
-        'phosphor-in': 'phosphor-in 220ms ease-out both',
-        'lamp-pulse': 'lamp-pulse 2.2s ease-in-out infinite',
-        'node-ping': 'node-ping 900ms ease-out',
-        'mote': 'mote var(--mote-dur, 22s) linear var(--mote-delay, 0s) infinite',
-        'light-drift': 'light-drift 26s ease-in-out infinite',
-        'scan-repeat': 'scan-repeat 9s linear infinite',
-        'feed-sweep': 'feed-sweep 1100ms cubic-bezier(0.22, 1, 0.36, 1) both',
-        'cell-strike': 'cell-strike 240ms cubic-bezier(0.22, 1, 0.36, 1) both',
+        'stamp-strike': 'stamp-strike 260ms cubic-bezier(0.22, 1, 0.36, 1) both',
+        'paper-in': 'paper-in 240ms ease-out both',
+        'dot-pulse': 'dot-pulse 2.2s ease-in-out infinite',
+        'pop-up': 'pop-up 620ms cubic-bezier(0.22, 1, 0.36, 1) both',
+        'drift': 'drift var(--drift-dur, 14s) ease-in-out var(--drift-delay, 0s) infinite',
+        'swim': 'swim var(--swim-dur, 46s) linear infinite',
+        'cell-strike': 'cell-strike 260ms cubic-bezier(0.22, 1, 0.36, 1) both',
       },
     },
   },

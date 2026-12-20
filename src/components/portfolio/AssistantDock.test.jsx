@@ -365,7 +365,7 @@ test("keeps streaming nodes visible briefly after crafting starts", async () => 
 
   expect(screen.getByText("Crafting response")).toBeInTheDocument();
   expect(screen.queryByText("Fetching related sources")).not.toBeInTheDocument();
-  expect(document.querySelector("[data-stream-collapsed-stage]")).toHaveClass("crt", "rounded-unit");
+  expect(document.querySelector("[data-stream-collapsed-stage]")).toHaveClass("corrugated", "rounded-unit");
   expect(document.querySelector("[data-stream-stage-dot]")).toHaveClass("h-2", "w-2");
 });
 

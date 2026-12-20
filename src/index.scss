@@ -3,6 +3,7 @@
 @tailwind utilities;
 @import "@fontsource-variable/martian-mono";
 @import "@fontsource-variable/archivo";
+@import "@fontsource-variable/bricolage-grotesque";
 
 body {
   margin: 0;
@@ -12,53 +13,74 @@ body {
 
 @layer base {
   :root {
-    /* ── The Esper Console ─────────────────────────────────────────────
-       A forensic analysis terminal. Warm tungsten near-black, sodium-amber
-       phosphor as the signal, cold light as the counterpoint, brass and steel
-       hardware. Atmosphere comes from haze and machined edges — never from a
-       pattern laid over a surface, and never from glow around neon. */
-    --void: #080706;
-    --void-deep: #040302;
-    --panel-1: #191410;
-    --panel-2: #221C15;
-    --panel-3: #2D251C;
-    --panel-4: #3A3126;
-    --amber: #F2A93B;
-    --amber-dim: #B4762A;
-    --amber-deep: #7A4E18;
-    --cold: #7FB2BF;
-    --cold-pale: #CFE3E8;
-    --blood: #C4362B;
-    --brass: #A8843C;
-    --bone: #EDE3D4;
-    --bone-soft: #A99C8A;
-    --bone-faint: #9A8E7A;
-    --edge: rgba(242, 169, 59, 0.14);
-    --edge-strong: rgba(242, 169, 59, 0.32);
+    /* ── The Model Board ───────────────────────────────────────────────
+       An architect's model of a pool: white card for anything read, grey
+       board for anything structural, and pool blue as the only colour.
+       Depth comes from sheets overlapping and the shadows they throw on
+       each other, never from gradients or glow. */
+    --backdrop: #E6E5E1;
+    --backdrop-deep: #D4D3CE;
+    --recess: #E3E2DD;
+    --paper-1: #FAFAF7;
+    --paper-2: #FFFFFF;
+    --paper-3: #ECEBE7;
+    --paper-4: #DDDCD6;
+    --paint: #2C6E8E;
+    --paint-dim: #235C78;
+    --paint-deep: #1A4A62;
+    --flag: #A8322A;
+    --board: #CFCDC6;
+    --board-dim: #A9A69E;
+    --board-deep: #86837B;
+    --ink: #22272B;
+    --ink-soft: #434A50;
+    --ink-faint: #555C62;
+    --edge: rgba(34, 39, 43, 0.15);
+    --edge-strong: rgba(34, 39, 43, 0.4);
+    --cast: 40, 44, 48; /* shadow colour */
 
-    --font-console: 'Martian Mono Variable', 'Martian Mono', ui-monospace, monospace;
+    /* Card tooth. One tile of fractal noise, tinted grey and mostly
+       transparent, laid over every sheet so flat fills read as stock. */
+    --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' seed='7'/%3E%3CfeColorMatrix values='0 0 0 0 0.18 0 0 0 0 0.19 0 0 0 0 0.2 0 0 0 0.12 0'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)'/%3E%3C/svg%3E");
+    /* The flutes you see along a cut edge of board. */
+    --flutes: repeating-linear-gradient(
+      90deg,
+      rgba(var(--cast), 0.22) 0 1.5px,
+      rgba(255, 255, 255, 0.2) 1.5px 3px,
+      rgba(var(--cast), 0) 3px 6px
+    );
+
+    --font-stamp: 'Martian Mono Variable', 'Martian Mono', ui-monospace, monospace;
     --font-read: 'Archivo Variable', Archivo, system-ui, sans-serif;
+    --font-display: 'Bricolage Grotesque Variable', 'Bricolage Grotesque', 'Archivo Variable', system-ui, sans-serif;
 
-    /* shadcn bridge: primitives inherit the console, not grey. */
-    --background: var(--void);
-    --foreground: var(--bone);
-    --card: var(--panel-1);
-    --card-foreground: var(--bone);
-    --popover: var(--panel-2);
-    --popover-foreground: var(--bone);
-    --primary: var(--amber);
-    --primary-foreground: #17110A;
-    --secondary: var(--panel-3);
-    --secondary-foreground: var(--bone);
-    --muted: var(--panel-2);
-    --muted-foreground: var(--bone-soft);
-    --accent: var(--panel-3);
-    --accent-foreground: var(--bone);
-    --destructive: var(--blood);
+    /* Width of the model's wall around the viewport. */
+    --wall: 8px;
+
+    /* shadcn bridge: primitives inherit the model, not default grey. */
+    --background: var(--backdrop);
+    --foreground: var(--ink);
+    --card: var(--paper-1);
+    --card-foreground: var(--ink);
+    --popover: var(--paper-2);
+    --popover-foreground: var(--ink);
+    --primary: var(--paint);
+    --primary-foreground: var(--paper-2);
+    --secondary: var(--paper-3);
+    --secondary-foreground: var(--ink);
+    --muted: var(--paper-2);
+    --muted-foreground: var(--ink-soft);
+    --accent: var(--paper-3);
+    --accent-foreground: var(--ink);
+    --destructive: var(--flag);
     --border: var(--edge);
-    --input: var(--panel-3);
-    --ring: var(--amber);
-    --radius: 2px;
+    --input: var(--recess);
+    --ring: var(--paint);
+    --radius: 3px;
+  }
+
+  @media (min-width: 640px) {
+    :root { --wall: 14px; }
   }
 
   * {
@@ -67,11 +89,11 @@ body {
 
   html {
     @apply font-sans;
-    background: var(--void);
+    background: var(--backdrop);
   }
 
   body {
-    @apply bg-void text-bone;
+    @apply bg-backdrop text-ink;
     font-family: var(--font-read);
   }
 
@@ -79,241 +101,142 @@ body {
     cursor: pointer;
   }
 
-  /* Focus is a hard amber bracket, not a soft halo. */
+  /* Focus is a drawn outline, not a soft halo. */
   :focus-visible {
-    outline: 2px solid var(--amber);
+    outline: 2px solid var(--paint);
     outline-offset: 2px;
   }
 
   ::selection {
-    background: var(--amber);
-    color: #17110A;
+    background: var(--paint);
+    color: var(--paper-2);
   }
 
-  /* Long reading gets a real measure and warm ink. */
   ::-webkit-scrollbar { width: 10px; height: 10px; }
-  ::-webkit-scrollbar-track { background: var(--void-deep); }
+  ::-webkit-scrollbar-track { background: var(--paper-3); }
   ::-webkit-scrollbar-thumb {
-    background: var(--panel-4);
-    border: 2px solid var(--void-deep);
+    background: var(--board-dim);
+    border: 2px solid var(--paper-3);
+    border-radius: 3px;
   }
-  ::-webkit-scrollbar-thumb:hover { background: var(--amber-deep); }
+  ::-webkit-scrollbar-thumb:hover { background: var(--board-deep); }
 }
 
 @layer components {
-  /* ── Materials ─────────────────────────────────────────────────────── */
+  /* ── Stock ─────────────────────────────────────────────────────────── */
 
-  /* Atmospheric haze: smoke catching light in the corner of the room. Two
-     temperatures, warm key and cold fill, so the plate is lit from somewhere
-     rather than tinted evenly. */
-  .haze {
-    background-image:
-      radial-gradient(115% 85% at 4% -8%, rgba(242, 169, 59, 0.17) 0%, transparent 56%),
-      radial-gradient(85% 70% at 104% 6%, rgba(127, 178, 191, 0.10) 0%, transparent 60%),
-      radial-gradient(140% 120% at 50% 130%, rgba(0, 0, 0, 0.45) 0%, transparent 62%);
-  }
+  /* Every sheet in the model takes the same tooth. */
+  .grain { background-image: var(--grain); }
 
-  /* The room itself. A single high key light behind everything, so the top of
-     the page sits fractionally brighter than the bottom and the whole surface
-     stops reading as one flat sheet of near-black. Fixed, so it belongs to the
-     room and not to the scroll. */
-  .keylight::before {
-    content: "";
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-    background-image:
-      radial-gradient(70% 45% at 18% -6%, rgba(242, 169, 59, 0.085) 0%, transparent 70%),
-      radial-gradient(60% 40% at 92% 4%, rgba(127, 178, 191, 0.045) 0%, transparent 70%);
-  }
-  .keylight > * {
-    position: relative;
-    z-index: 1;
-  }
-
-  /* Dust in the light. Motes are spans, not a canvas: a few dozen composited
-     transforms cost nothing and ship no library to a static host. */
-  /* A lit particle, not a pixel. A hard 1px dot at low opacity is invisible on
-     a dark screen no matter how correctly it animates; a soft core with a
-     halo reads at the same average brightness because the eye gets an edge to
-     find. The box is the halo — the bright core is the inner 45%.
-
-     No `will-change`: the translate3d in the keyframes already promotes each
-     mote for the life of its animation, and declaring it here would hold
-     nearly sixty compositor layers permanently instead. */
-  .mote {
-    position: absolute;
-    pointer-events: none;
-    background-image: radial-gradient(
-      circle at 50% 50%,
-      var(--mote-core, rgba(255, 222, 168, 0.95)) 0%,
-      var(--mote-mid, rgba(242, 169, 59, 0.62)) 45%,
-      transparent 72%
-    );
-  }
-
-  /* A raised console panel: machined plate with a warm hairline and a lit top. */
-  .plate {
-    background-color: var(--panel-1);
-    border: 1px solid var(--edge);
+  /* A cut sheet of white card lying on whatever is behind it. */
+  .cutout {
+    background-color: var(--paper-1);
+    background-image: var(--grain);
     box-shadow:
-      inset 0 1px 0 rgba(242, 169, 59, 0.09),
-      0 6px 18px rgba(0, 0, 0, 0.5);
+      2px 3px 0 rgba(var(--cast), 0.14),
+      8px 14px 22px -10px rgba(var(--cast), 0.38);
   }
 
-  /* The reading surface. Raised, warm, and quiet enough for 2,000 words. */
   .reading-surface {
-    background-color: var(--panel-2);
-    color: var(--bone);
+    background-color: var(--paper-2);
+    color: var(--ink);
   }
 
-  /* Phosphor CRT: amber lamps behind filter glass with a real scanline pitch. */
-  .crt {
-    background-color: var(--void-deep);
-    box-shadow: inset 0 2px 12px rgba(0, 0, 0, 0.8);
-    position: relative;
-    isolation: isolate;
-  }
-  .crt::after {
-    content: "";
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 2;
-    background-image: repeating-linear-gradient(
-      to bottom,
-      rgba(0, 0, 0, 0.34) 0 1px,
-      rgba(0, 0, 0, 0) 1px 3px
-    );
-  }
-  .crt > * { position: relative; z-index: 1; }
-
-  .phosphor {
-    font-family: var(--font-console);
-    color: var(--amber);
-    text-shadow: 0 0 5px rgba(242, 169, 59, 0.28);
-  }
-
-  /* Reticle brackets: four hard corners marking the region of interest.
-     This is the world's framing device, used instead of a full border. */
-  .reticle {
+  /* Bare board with the flutes ghosting through: a slot where the model's
+     own structure shows. Status rows and the progress strip sit in these. */
+  .corrugated {
+    background-color: var(--paper-4);
+    background-image: var(--grain), var(--flutes);
+    box-shadow: inset 1px 2px 4px rgba(var(--cast), 0.22);
     position: relative;
   }
-  .reticle::before,
-  .reticle::after {
-    content: "";
-    position: absolute;
-    width: 13px;
-    height: 13px;
-    pointer-events: none;
-    border-color: var(--amber);
-    border-style: solid;
-    border-width: 0;
-  }
-  .reticle::before {
-    top: -1px;
-    left: -1px;
-    border-top-width: 2px;
-    border-left-width: 2px;
-  }
-  .reticle::after {
-    bottom: -1px;
-    right: -1px;
-    border-bottom-width: 2px;
-    border-right-width: 2px;
-  }
-  /* The opposing pair, on an inner element, completes all four corners. */
-  .reticle-corners {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-  }
-  .reticle-corners::before,
-  .reticle-corners::after {
-    content: "";
-    position: absolute;
-    width: 13px;
-    height: 13px;
-    border-color: var(--amber);
-    border-style: solid;
-    border-width: 0;
-  }
-  .reticle-corners::before {
-    top: -1px;
-    right: -1px;
-    border-top-width: 2px;
-    border-right-width: 2px;
-  }
-  .reticle-corners::after {
-    bottom: -1px;
-    left: -1px;
-    border-bottom-width: 2px;
-    border-left-width: 2px;
+
+  /* Drafting-label lettering. */
+  .stamped {
+    font-family: var(--font-stamp);
+    color: var(--ink);
   }
 
-  /* ── Console type ──────────────────────────────────────────────────── */
+  /* Cut-card lettering: the face, a white sheet behind it, and its shadow. */
+  .cut-letters {
+    font-family: var(--font-display);
+    font-weight: 800;
+    letter-spacing: -0.025em;
+    text-shadow:
+      0 0.03em 0 var(--paper-2),
+      0 0.14em 0.2em rgba(var(--cast), 0.2);
+  }
 
-  .con-label {
-    font-family: var(--font-console);
+  /* ── The model's walls ─────────────────────────────────────────────── */
+
+  /* Three walls, fixed to the viewport. The header is the fourth. Each
+     throws a shadow inward, so the page reads as sitting inside something
+     rather than printed on it. */
+  .wall {
+    position: fixed;
+    z-index: 45;
+    pointer-events: none;
+    background-color: var(--board);
+    background-image: var(--grain);
+  }
+  .wall-l, .wall-r { top: 0; bottom: 0; width: var(--wall); }
+  .wall-l { left: 0; box-shadow: 3px 0 10px rgba(var(--cast), 0.26), inset -1px 0 0 rgba(var(--cast), 0.25); }
+  .wall-r { right: 0; box-shadow: -3px 0 10px rgba(var(--cast), 0.2), inset 1px 0 0 rgba(255, 255, 255, 0.5); }
+  .wall-b {
+    left: 0; right: 0; bottom: 0; height: var(--wall);
+    background-image: var(--flutes);
+    box-shadow: 0 -3px 10px rgba(var(--cast), 0.2);
+  }
+
+  /* The header: the top wall, with its cut edge showing along the foot. */
+  .flap {
+    background-color: var(--board);
+    background-image: var(--grain);
+    box-shadow: 0 8px 14px rgba(var(--cast), 0.22);
+  }
+  .flap::after {
+    content: "";
+    position: absolute;
+    left: 0; right: 0; bottom: 0;
+    height: 4px;
+    background-color: var(--board-dim);
+    background-image: var(--flutes);
+  }
+
+  /* ── Labels ────────────────────────────────────────────────────────── */
+
+  .stamp-label {
+    font-family: var(--font-stamp);
     text-transform: uppercase;
-    letter-spacing: 0.08em;
+    letter-spacing: 0.07em;
     font-weight: 600;
   }
 
-  .con-label-wide {
-    font-family: var(--font-console);
+  .stamp-label-wide {
+    font-family: var(--font-stamp);
     text-transform: uppercase;
-    letter-spacing: 0.2em;
+    letter-spacing: 0.18em;
     font-weight: 500;
   }
 
-  /* Machined control face. */
-  .ctl {
-    background-color: var(--panel-3);
-    background-image: linear-gradient(to bottom, rgba(242,169,59,0.07), rgba(0,0,0,0.14));
-    border: 1px solid var(--edge);
-    box-shadow: inset 0 1px 0 rgba(242,169,59,0.10), 0 1px 2px rgba(0,0,0,0.5);
-  }
-  .ctl:hover:not(:disabled) {
-    background-color: var(--panel-4);
-    border-color: var(--edge-strong);
-  }
-  .ctl:active:not(:disabled) {
-    box-shadow: inset 0 2px 5px rgba(0,0,0,0.6);
-    transform: translateY(1px);
-  }
-
-  /* Authentication seal, struck over a credential record. */
+  /* A rubber stamp, struck slightly off square. */
   .seal {
-    font-family: var(--font-console);
+    font-family: var(--font-stamp);
     text-transform: uppercase;
     letter-spacing: 0.14em;
     border: 2px solid currentColor;
-    border-radius: 2px;
+    border-radius: 3px;
     transform: rotate(-8deg);
     opacity: 0.9;
   }
 }
 
 @layer utilities {
-  .rule-warm { background-color: var(--edge); }
   .tabular { font-variant-numeric: tabular-nums; }
 }
 
-/* The traced route across the graph. Drawn, never faded in. */
-@keyframes trace-draw {
-  from { stroke-dashoffset: var(--trace-len, 1000); }
-  to { stroke-dashoffset: 0; }
-}
-
-.trace-path {
-  stroke-dasharray: var(--trace-len, 1000);
-  animation: trace-draw 820ms cubic-bezier(0.33, 1, 0.68, 1) forwards;
-}
-
 .cn-toast {
-  font-family: var(--font-console);
+  font-family: var(--font-stamp);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -323,13 +246,6 @@ body {
     transition-duration: 0.001ms !important;
     scroll-behavior: auto !important;
   }
-  .trace-path { stroke-dashoffset: 0; }
-
-  /* Everything else here resolves to its end state under the rule above,
-     because each animation is authored with `both` fill and a settled final
-     frame. Airborne dust is the exception: it has no end state, since the
-     motion *is* the thing. Frozen mid-drift it reads as dead pixels, so it
-     leaves the room instead. The keylight and the widened surface ramp carry
-     the hero on their own — nothing structural depends on the motes. */
-  .mote { display: none !important; }
+  /* A lap frozen at its last frame is just text; hold it at the start. */
+  .animate-swim { animation: none !important; }
 }

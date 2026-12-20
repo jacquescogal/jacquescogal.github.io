@@ -7,7 +7,7 @@ import { extendTailwindMerge } from "tailwind-merge";
  * The ramp uses word keys (text-label, text-body, ...). Out of the box
  * tailwind-merge only recognises its built-in font-size scale, so it reads an
  * unknown `text-<word>` as a *colour* utility. That put `text-label` and
- * `text-bone-faint` in the same conflict group and silently dropped the size,
+ * `text-ink-faint` in the same conflict group and silently dropped the size,
  * leaving those elements at the inherited 16px. Registering the ramp as
  * font-size keeps size and colour independent.
  */

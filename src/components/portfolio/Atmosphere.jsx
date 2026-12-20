@@ -1,130 +1,217 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useMemo } from "react";
 import { cn } from "@/lib/utils";
 import { useReducedMotion } from "../../hooks/useReducedMotion";
 
 /**
- * The room the console sits in.
+ * The pool at the foot of the model.
  *
- * Dust drifts through the light on its own clock — that is the room being a
- * place. Parallax moves the light and the dust against the hero plate as the
- * visitor scrolls — that is the room having depth. Ambient motion never
- * competes with the reactive motion on the instruments, so atmosphere and
- * machinery stay legible as two different things.
+ * The site is built as an architect's model: white and grey card stood in
+ * layers, each casting a shadow on the next. The pool is the one coloured
+ * thing in it, because the two things Jacques does are swim and write code,
+ * and here they share a lane: three strips of water, a lane rope on the
+ * surface, and lines of code doing laps underneath.
  *
- * Motes are spans rather than a canvas. A hundred composited transforms are
- * cheap, and this ships to a static host where a particle library would be the
- * heaviest thing on the page.
+ * Ambient motion lives only in the water, on slow clocks that never line up.
+ * Motion on the content is always caused by something (see the pop-up in
+ * PortfolioShell), so the two never read as the same kind of movement.
+ *
+ * All of it is inline SVG and CSS transforms. No canvas, no library.
  */
 
-/* Dust is the colour of whatever is lighting it, and the key light here is
-   sodium. Cold motes are the fill light from the far side, which is why they
-   thin out toward the left of a surface — the same warm-key / cold-rim split
-   the whole world is built on. A field of blue-white specks in an amber room
-   was lit by nothing. */
-const WARM = {
-  core: "rgba(255, 222, 168, 0.95)",
-  mid: "rgba(242, 169, 59, 0.62)",
-};
-const COLD = {
-  core: "rgba(226, 240, 244, 0.9)",
-  mid: "rgba(127, 178, 191, 0.5)",
-};
+const WATER = { far: "#A9CBD9", mid: "#6FA3BA", near: "#2C6E8E" };
+const STRIP_WIDTH = 2400;
 
-/* mulberry32. Deterministic, eight lines, and it makes each field legible in
-   source: the shape of the room is in the ranges below, not in a hundred
-   hand-typed literals nobody can scan. Seeded, so every visit, every re-render
-   and every screenshot show the same room. */
-const seeded = (seed) => () => {
-  seed = (seed + 0x6d2b79f5) >>> 0;
-  let t = seed;
-  t = Math.imul(t ^ (t >>> 15), t | 1);
-  t ^= t + Math.imul(t ^ (t >>> 7), t | 61);
-  return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
-};
-
-/* The first cut of these numbers was 30 motes of 1–2px at 9–20% opacity: one
-   speck per 11,000-odd square pixels, every one below the threshold where a
-   dark screen shows anything. Measured, they animated perfectly. Looked at,
-   the hero was empty. `scale` trims the field for smaller surfaces without
-   losing the ranges that make it read. */
-const buildField = ({ count, seed, scale = 1, spread = 1, grazing = false }) => {
-  let next = seeded(seed);
-  const field = [];
-  for (let index = 0; index < count; index += 1) {
-    const r = () => {
-      const value = next();
-      next = seeded(Math.floor(value * 0xffffffff));
-      return value;
-    };
-    const near = r() > 0.55; // Foreground motes are bigger, brighter, faster.
-    const x = r() * 100;
-    // Warm toward the key light, cold toward the fill, with enough jitter that
-    // the split never reads as a hard line down the middle.
-    const warm = x < 58 + (r() - 0.5) * 46;
-    field.push({
-      x,
-      y: grazing ? 6 + r() * 88 : 8 + r() * 96,
-      size: (near ? 3.5 + r() * 3.5 : 2 + r() * 1.6) * scale,
-      // A shallow band needs the drift turned on its side. Dust rising 150px
-      // out of a 48px strip is outside the clip for most of its cycle, which
-      // is why the nameplates looked empty: the motes were there, just never
-      // in frame. Grazing light travels along the plate instead.
-      dx: grazing ? (r() > 0.5 ? 1 : -1) * (70 + r() * 90) : (r() - 0.5) * 90 * spread,
-      dy: grazing ? (r() - 0.5) * 22 : -(150 + r() * 190) * spread,
-      dur: grazing ? 17 + r() * 13 : near ? 13 + r() * 7 : 19 + r() * 9,
-      delay: -r() * 26,
-      peak: near ? 0.42 + r() * 0.34 : 0.2 + r() * 0.22,
-      tone: warm ? WARM : COLD,
-    });
+/* A strip of water. The top edge is a run of swells with a sharper leading
+   crest, the way a wave gets cut with scissors: one long curve up, a short
+   hook back. Built once per strip from its period and height. */
+const buildWaveEdge = ({ period, crest }) => {
+  let d = `M0 ${crest}`;
+  for (let x = 0; x < STRIP_WIDTH; x += period) {
+    d +=
+      ` C${x + period * 0.3} ${crest * 1.15} ${x + period * 0.52} 0 ${x + period * 0.7} ${crest * 0.18}` +
+      ` C${x + period * 0.8} ${crest * 0.3} ${x + period * 0.9} ${crest * 0.75} ${x + period} ${crest}`;
   }
-  return field;
+  return d;
 };
 
-const FIELDS = {
-  hero: buildField({ count: 58, seed: 0x1f5e }),
-  // The analysis engine's well: tall, dark and otherwise empty.
-  dock: buildField({ count: 16, seed: 0x7a31, scale: 0.85 }),
-  // Sector nameplates: a shallow band lit at a grazing angle.
-  plate: buildField({ count: 11, seed: 0x2c07, scale: 0.8, grazing: true }),
-};
-
-/**
- * A drifting dust field sized to its surface. The parent must establish a
- * containing block; every field clips to it.
- */
-export const MoteField = ({ variant = "hero", className }) => {
-  const reduced = useReducedMotion();
-  if (reduced) return null;
+const WaveStrip = ({ color, height, period, crest, drift, duration, delay = 0, style }) => {
+  const edge = useMemo(() => buildWaveEdge({ period, crest }), [period, crest]);
 
   return (
     <span
       aria-hidden="true"
-      className={cn("pointer-events-none absolute inset-0 overflow-hidden", className)}
+      className="pointer-events-none absolute inset-x-0 bottom-0 block"
+      style={{ height, ...style }}
     >
-      {FIELDS[variant].map((mote, index) => (
-        <span
-          key={index}
-          className="mote animate-mote"
-          style={{
-            left: `${mote.x}%`,
-            top: `${mote.y}%`,
-            width: `${mote.size}px`,
-            height: `${mote.size}px`,
-            "--mote-dx": `${mote.dx}px`,
-            "--mote-dy": `${mote.dy}px`,
-            "--mote-dur": `${mote.dur}s`,
-            // Negative delays start the field mid-drift, so nothing has to fade
-            // up from nothing on arrival.
-            "--mote-delay": `${mote.delay}s`,
-            "--mote-peak": mote.peak,
-            "--mote-core": mote.tone.core,
-            "--mote-mid": mote.tone.mid,
-          }}
-        />
-      ))}
+      <svg
+        viewBox={`0 0 ${STRIP_WIDTH} ${height}`}
+        preserveAspectRatio="xMinYMax slice"
+        className="absolute bottom-0 left-[-48px] block h-full w-[calc(100%+96px)] animate-drift overflow-visible"
+        style={{
+          filter: "drop-shadow(0 -3px 2px rgba(20, 40, 55, 0.28))",
+          "--drift": `${drift}px`,
+          "--drift-dur": `${duration}s`,
+          "--drift-delay": `${delay}s`,
+        }}
+      >
+        <path d={`${edge} V${height} H0 Z`} fill={color} />
+        {/* The cut edge of the card catching the light. */}
+        <path d={edge} fill="none" stroke="rgba(255,255,255,0.8)" strokeWidth="2" />
+      </svg>
     </span>
   );
 };
+
+/* Floats on a line, in runs of three, the way a real lane rope is strung. */
+const FLOAT_PITCH = 15;
+const FLOAT_COUNT = Math.ceil(STRIP_WIDTH / FLOAT_PITCH);
+
+export const LaneRope = ({ className, style }) => (
+  <span
+    aria-hidden="true"
+    className={cn("pointer-events-none absolute inset-x-0 block h-4", className)}
+    style={{ filter: "drop-shadow(1px 3px 1px rgba(20, 40, 55, 0.28))", ...style }}
+  >
+    <svg
+      viewBox={`0 0 ${STRIP_WIDTH} 16`}
+      preserveAspectRatio="xMinYMid slice"
+      className="absolute inset-0 block h-full w-full"
+    >
+      <rect x="0" y="7" width={STRIP_WIDTH} height="2" fill="#434A50" />
+      {Array.from({ length: FLOAT_COUNT }, (_, index) => (
+        <g key={index}>
+          <rect
+            x={index * FLOAT_PITCH}
+            y="1"
+            width="13"
+            height="14"
+            rx="5"
+            fill={index % 6 < 3 ? WATER.near : "#FFFFFF"}
+          />
+          <rect
+            x={index * FLOAT_PITCH}
+            y="10"
+            width="13"
+            height="5"
+            rx="2.5"
+            fill="rgba(20,30,40,0.18)"
+          />
+        </g>
+      ))}
+    </svg>
+  </span>
+);
+
+/* What swims in the lanes. Real enough to read, short enough to loop. */
+const LAPS = [
+  "func (j *Jacques) Swim(ctx context.Context) error { for lap := range laps { stroke(); breathe() }; return nil }",
+  "while (coffee) { design(); build(); ship(); }   // then 40 laps",
+  "SELECT lane, stroke, split FROM training WHERE pace < target ORDER BY lap;",
+  'git commit -m "feat: flip turn" && git push origin main',
+];
+
+/**
+ * One line of code doing laps. The text is laid out twice and slid by exactly
+ * half its width, so the loop has no seam. Decorative, so it is hidden from
+ * assistive tech and never selectable.
+ */
+export const CodeLane = ({ line = 0, duration = 46, className, style }) => {
+  const run = `${LAPS[line % LAPS.length]}      `.repeat(4);
+
+  return (
+    <span
+      aria-hidden="true"
+      className={cn(
+        "pointer-events-none absolute inset-x-0 block select-none overflow-hidden whitespace-nowrap font-stamp text-caption font-semibold leading-none tracking-[0.04em] text-white",
+        className
+      )}
+      style={{ textShadow: "1px 1.5px 0 rgba(16, 48, 66, 0.55)", ...style }}
+    >
+      <span className="inline-block animate-swim" style={{ "--swim-dur": `${duration}s` }}>
+        {run}
+        {run}
+      </span>
+    </span>
+  );
+};
+
+/**
+ * The pool: three strips of water far to near, each darker and slower than
+ * the last, a lane rope on the surface, and two lanes of code below it.
+ * `scale` deepens it for the footer, where it is the last thing on the page.
+ */
+export const Pool = ({ scale = 1, parallax = false, className }) => {
+  const shift = (rate) =>
+    parallax
+      ? { transform: `translate3d(0, calc(var(--hero-scroll, 0) * ${rate}px), 0)` }
+      : undefined;
+
+  return (
+    <span
+      aria-hidden="true"
+      className={cn("pointer-events-none absolute inset-x-0 bottom-0 block", className)}
+      style={{ height: 114 * scale }}
+    >
+      <WaveStrip color={WATER.far} height={106 * scale} period={190} crest={15} drift={26} duration={13} style={shift(0.04)} />
+      <WaveStrip color={WATER.mid} height={86 * scale} period={150} crest={16} drift={18} duration={10} delay={-3} style={shift(0.08)} />
+      <WaveStrip color={WATER.near} height={64 * scale} period={120} crest={14} drift={30} duration={8} delay={-5} style={shift(0.12)} />
+      <LaneRope style={{ bottom: 94 * scale }} />
+      <CodeLane line={0} duration={46} style={{ bottom: 31 * scale }} />
+      <CodeLane line={1} duration={60} style={{ bottom: 9 * scale }} />
+    </span>
+  );
+};
+
+/**
+ * Swim goggles, cut from card: two cups joined by a solid nose bridge, a
+ * buckle on each outer edge, and one strap looping behind. Every piece is
+ * drawn twice, the lower copy darker, which is what gives the card its
+ * thickness.
+ */
+const GogglesBody = ({ fill, lens }) => (
+  <>
+    <path
+      d="M22 54 C-18 18 46 -10 100 12 C154 -10 218 18 178 54"
+      fill="none"
+      stroke={fill}
+      strokeWidth="8"
+      strokeLinecap="round"
+    />
+    <rect x="12" y="44" width="16" height="20" rx="4" fill={fill} />
+    <rect x="172" y="44" width="16" height="20" rx="4" fill={fill} />
+    <rect x="82" y="47" width="36" height="14" rx="6" fill={fill} />
+    <rect x="22" y="32" width="68" height="44" rx="21" fill={fill} />
+    <rect x="110" y="32" width="68" height="44" rx="21" fill={fill} />
+    {lens && (
+      <>
+        <rect x="30" y="39" width="52" height="30" rx="14" fill={lens} />
+        <rect x="118" y="39" width="52" height="30" rx="14" fill={lens} />
+        <path
+          d="M38 48 q9 -6 19 -3 M126 48 q9 -6 19 -3"
+          stroke="rgba(255,255,255,0.8)"
+          strokeWidth="4"
+          strokeLinecap="round"
+          fill="none"
+        />
+      </>
+    )}
+  </>
+);
+
+export const Goggles = ({ className, style, width = 132 }) => (
+  <svg
+    aria-hidden="true"
+    viewBox="-8 -8 216 100"
+    width={width}
+    className={cn("pointer-events-none absolute overflow-visible", className)}
+    style={{ filter: "drop-shadow(3px 6px 3px rgba(40, 44, 48, 0.38))", ...style }}
+  >
+    <g transform="translate(0 4)">
+      <GogglesBody fill="#14181B" />
+    </g>
+    <GogglesBody fill="#343B41" lens={WATER.mid} />
+  </svg>
+);
 
 /**
  * Writes the hero's own scroll offset onto the element as a custom property,
@@ -141,15 +228,14 @@ const useHeroParallax = (ref, enabled) => {
     }
 
     let frame = null;
-    // Measured when the plate enters view, then read from scrollY. Calling
+    // Measured when the scene enters view, then read from scrollY. Calling
     // getBoundingClientRect on every scroll frame would force a layout each
-    // time; the plate's document offset does not move while it is on screen.
-    let plateTop = 0;
+    // time; the scene's document offset does not move while it is on screen.
+    let sceneTop = 0;
 
     const write = () => {
       frame = null;
-      // 0 while the plate's top sits at the viewport top, growing as it leaves.
-      node.style.setProperty("--hero-scroll", String(Math.max(0, window.scrollY - plateTop)));
+      node.style.setProperty("--hero-scroll", String(Math.max(0, window.scrollY - sceneTop)));
     };
 
     const schedule = () => {
@@ -160,7 +246,7 @@ const useHeroParallax = (ref, enabled) => {
     const observer = new IntersectionObserver(
       (entries) => {
         if (entries.some((entry) => entry.isIntersecting)) {
-          plateTop = node.getBoundingClientRect().top + window.scrollY;
+          sceneTop = node.getBoundingClientRect().top + window.scrollY;
           window.addEventListener("scroll", schedule, { passive: true });
           schedule();
         } else {
@@ -181,49 +267,24 @@ const useHeroParallax = (ref, enabled) => {
   }, [ref, enabled]);
 };
 
+/**
+ * The hero's scenery: the pool along its foot. The three strips slide at
+ * different rates as the page scrolls, far least and near most, which is the
+ * whole trick of a layered model.
+ */
 export const HeroAtmosphere = ({ plateRef }) => {
   const reduced = useReducedMotion();
   useHeroParallax(plateRef, !reduced);
 
-  return (
-    <>
-      {/* The haze drifts up faster than the plate, so the light in the room
-          reads as sitting behind the content rather than painted on it. */}
-      <span
-        aria-hidden="true"
-        className="haze pointer-events-none absolute inset-0"
-        style={{ transform: "translate3d(0, calc(var(--hero-scroll, 0) * 0.16px), 0)" }}
-      />
-      {/* The moving mass of light. Slow, soft and large — the layer that
-          actually reads as motion from across a room. */}
-      {!reduced && (
-        <span
-          aria-hidden="true"
-          className="pointer-events-none absolute -inset-1/4 animate-light-drift"
-          style={{
-            backgroundImage:
-              "radial-gradient(38% 46% at 26% 34%, rgba(242,169,59,0.20) 0%, rgba(242,169,59,0.07) 42%, transparent 70%)",
-          }}
-        />
-      )}
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0"
-        style={{ transform: "translate3d(0, calc(var(--hero-scroll, 0) * 0.34px), 0)" }}
-      >
-        <MoteField variant="hero" />
-      </span>
-    </>
-  );
+  return <Pool parallax />;
 };
 
 /**
- * The portrait's own parallax rate. Slower than the room, so the subject holds
- * still while the light moves past — the plate reads as having depth without
- * anything visibly sliding.
+ * The portrait's own parallax rate. It moves against the water, so the
+ * subject reads as standing nearer the viewer than the pool behind it.
  */
 export const useSubjectParallaxStyle = () => ({
-  transform: "translate3d(0, calc(var(--hero-scroll, 0) * -0.07px), 0)",
+  transform: "translate3d(0, calc(var(--hero-scroll, 0) * -0.05px), 0) rotate(-1.2deg)",
 });
 
 export default HeroAtmosphere;
