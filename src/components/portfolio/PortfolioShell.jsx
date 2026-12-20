@@ -653,7 +653,7 @@ const PortfolioShell = () => {
           >
             <span
               aria-hidden="true"
-              className="flex size-7 shrink-0 items-center justify-center rounded-unit bg-paint font-display text-body font-extrabold text-paper-2 shadow-raise"
+              className="flex h-7 w-7 shrink-0 items-center justify-center rounded-unit bg-paint font-display text-body font-extrabold text-paper-2 shadow-raise"
             >
               J
             </span>
@@ -1288,12 +1288,12 @@ const CertificationLogo = ({ issuer, iconName, className }) => {
   return (
     <div
       className={cn(
-        "flex size-11 shrink-0 items-center justify-center border border-ink/15 bg-recess",
+        "flex h-11 w-11 shrink-0 items-center justify-center border border-ink/15 bg-recess",
         className
       )}
     >
       {Icon ? (
-        <Icon aria-label={`${issuer} logo`} className="size-6 text-paint-dim" />
+        <Icon aria-label={`${issuer} logo`} className="h-6 w-6 text-paint-dim" />
       ) : (
         <span aria-hidden="true" className="font-stamp text-sm font-bold text-ink-soft">
           {issuer?.slice(0, 1) || "C"}
@@ -1447,7 +1447,7 @@ const CredentialRecords = ({
                 <CertificationLogo
                   issuer={certification.issuer}
                   iconName={certification.iconName}
-                  className={cn("size-9", rowExpired && !isSelected && "opacity-55")}
+                  className={cn("h-9 w-9", rowExpired && !isSelected && "opacity-55")}
                 />
                 <span className="min-w-0 flex-1">
                   <span

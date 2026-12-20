@@ -8,7 +8,7 @@ import { cn } from "@/lib/utils"
  * Small labels: a tab of card, letterspaced.
  */
 const badgeVariants = cva(
-  "group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-unit border px-1.5 py-0.5 font-stamp text-legend font-semibold uppercase tracking-stamp whitespace-nowrap [&>svg]:pointer-events-none [&>svg]:size-3!",
+  "group/badge inline-flex w-fit shrink-0 items-center justify-center gap-1 rounded-unit border px-1.5 py-0.5 font-stamp text-legend font-semibold uppercase tracking-stamp whitespace-nowrap [&>svg]:pointer-events-none [&>svg]:h-3 [&>svg]:w-3!",
   {
     variants: {
       variant: {

@@ -10,7 +10,7 @@ import { cn } from "@/lib/utils"
  * shadow goes. Pool blue is the primary action; the rest are white card.
  */
 const buttonVariants = cva(
-  "group/button inline-flex shrink-0 items-center justify-center gap-1.5 rounded-unit border font-stamp text-label font-semibold uppercase tracking-stamp whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] duration-150 outline-none select-none disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=\'size-\'])]:size-3.5",
+  "group/button inline-flex shrink-0 items-center justify-center gap-1.5 rounded-unit border font-stamp text-label font-semibold uppercase tracking-stamp whitespace-nowrap transition-[background-color,border-color,color,box-shadow,transform] duration-150 outline-none select-none disabled:pointer-events-none disabled:opacity-40 [&_svg]:pointer-events-none [&_svg]:shrink-0 [&_svg:not([class*=\'size-\'])]:h-3.5 [&_svg:not([class*=\'size-\'])]:w-3.5",
   {
     variants: {
       variant: {
@@ -29,13 +29,13 @@ const buttonVariants = cva(
       },
       size: {
         default: "h-9 px-3",
-        xs: "h-6 px-2 text-legend [&_svg:not([class*=\'size-\'])]:size-3",
-        sm: "h-8 px-2.5 text-legend [&_svg:not([class*=\'size-\'])]:size-3",
+        xs: "h-6 px-2 text-legend [&_svg:not([class*=\'size-\'])]:h-3 [&_svg:not([class*=\'size-\'])]:w-3",
+        sm: "h-8 px-2.5 text-legend [&_svg:not([class*=\'size-\'])]:h-3 [&_svg:not([class*=\'size-\'])]:w-3",
         lg: "h-11 px-5 text-caption",
-        icon: "size-9",
-        "icon-xs": "size-6 [&_svg:not([class*=\'size-\'])]:size-3",
-        "icon-sm": "size-8 [&_svg:not([class*=\'size-\'])]:size-3",
-        "icon-lg": "size-11",
+        icon: "h-9 w-9",
+        "icon-xs": "h-6 w-6 [&_svg:not([class*=\'size-\'])]:h-3 [&_svg:not([class*=\'size-\'])]:w-3",
+        "icon-sm": "h-8 w-8 [&_svg:not([class*=\'size-\'])]:h-3 [&_svg:not([class*=\'size-\'])]:w-3",
+        "icon-lg": "h-11 w-11",
       },
     },
     defaultVariants: {

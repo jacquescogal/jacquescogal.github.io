@@ -12,19 +12,19 @@ const Toaster = ({
       className="toaster group"
       icons={{
         success: (
-          <IconCircleCheck className="size-4" />
+          <IconCircleCheck className="h-4 w-4" />
         ),
         info: (
-          <IconInfoCircle className="size-4" />
+          <IconInfoCircle className="h-4 w-4" />
         ),
         warning: (
-          <IconAlertTriangle className="size-4" />
+          <IconAlertTriangle className="h-4 w-4" />
         ),
         error: (
-          <IconAlertOctagon className="size-4" />
+          <IconAlertOctagon className="h-4 w-4" />
         ),
         loading: (
-          <IconLoader className="size-4 animate-spin" />
+          <IconLoader className="h-4 w-4 animate-spin" />
         ),
       }}
       style={

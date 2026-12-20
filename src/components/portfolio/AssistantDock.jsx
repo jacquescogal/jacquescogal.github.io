@@ -150,7 +150,7 @@ const AssistantDock = ({ hideMobileTrigger = false, onNavigate, onOpenProject, o
             )}
             onClick={() => setSheetOpen(true)}
           >
-            <span aria-hidden="true" className="size-2 rounded-full bg-paper-2" />
+            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-paper-2" />
             Ask Jacques AI
           </SheetTrigger>
         )}
@@ -329,9 +329,9 @@ const AssistantPanel = ({ onNavigate, onOpenProject, onAchievement, onClose }) =
       <div className="flex shrink-0 items-center gap-2.5 border-b border-ink/15 bg-paper-3 px-3 py-2.5">
         <span
           aria-hidden="true"
-          className="flex size-7 shrink-0 items-center justify-center rounded-unit bg-paint shadow-raise"
+          className="flex h-7 w-7 shrink-0 items-center justify-center rounded-unit bg-paint shadow-raise"
         >
-          <span className="size-2 animate-dot-pulse rounded-full bg-paper-2" />
+          <span className="h-2 w-2 animate-dot-pulse rounded-full bg-paper-2" />
         </span>
         <div className="min-w-0 flex-1">
           <div className="truncate font-display text-lede font-extrabold leading-tight text-ink">
@@ -429,7 +429,7 @@ const AssistantPanel = ({ onNavigate, onOpenProject, onAchievement, onClose }) =
               className="h-14 w-14 shrink-0"
               disabled={!message.trim() || isThinking}
             >
-              <IconArrowUp className="size-5" />
+              <IconArrowUp className="h-5 w-5" />
               <span className="sr-only">Send message</span>
             </Button>
           </form>
