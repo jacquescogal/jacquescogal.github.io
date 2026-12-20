@@ -1,0 +1,133 @@
+/* ── Motion ───────────────────────────────────────────────────────────────
+   Timings, easings and keyframes adapted from transitions.dev (Jakub
+   Antalik), reshaped to hang off Radix's data-state instead of is-open /
+   is-closing classes. Tokens keep the library's names so its other snippets
+   drop in unchanged. */
+:root {
+  /* Modal open / close */
+  --modal-open-dur: 250ms;
+  --modal-close-dur: 150ms;
+  --modal-scale: 0.96;
+  --modal-scale-close: 0.96;
+  --modal-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Drawer / sheet */
+  --sheet-open-dur: 400ms;
+  --sheet-close-dur: 250ms;
+  --sheet-open-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --sheet-close-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Number pop-in */
+  --digit-dur: 600ms;
+  --digit-exit-dur: 155ms;
+  --digit-enter-delay: 50ms;
+  --digit-distance: 0.52em;
+  --digit-exit-distance: 0.52em;
+  --digit-blur: max(0.067em, 0.171em - 2.1px);
+  --digit-lift: 0.125em;
+  --digit-start-scale: 0.7;
+  --digit-peak: 1.03;
+  /* Texts reveal */
+  --stagger-dur: 500ms;
+  --stagger-distance: 12px;
+  --stagger-stagger: 40ms;
+  --stagger-blur: 3px;
+  --stagger-ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Modal: scales up from centre, dips back on close. Uses the individual
+   `scale` property so it composes with the translate that centres it. */
+.t-modal[data-state="open"] {
+  animation: t-modal-in var(--modal-open-dur) var(--modal-ease) both;
+}
+.t-modal[data-state="closed"] {
+  animation: t-modal-out var(--modal-close-dur) var(--modal-ease) both;
+}
+@keyframes t-modal-in {
+  from { scale: var(--modal-scale); opacity: 0; }
+  to { scale: 1; opacity: 1; }
+}
+@keyframes t-modal-out {
+  from { scale: 1; opacity: 1; }
+  to { scale: var(--modal-scale-close); opacity: 0; }
+}
+
+/* Scrim behind a modal or sheet. */
+.t-overlay[data-state="open"] {
+  animation: t-fade-in var(--modal-open-dur) var(--modal-ease) both;
+}
+.t-overlay[data-state="closed"] {
+  animation: t-fade-out var(--modal-close-dur) var(--modal-ease) both;
+}
+@keyframes t-fade-in { from { opacity: 0; } to { opacity: 1; } }
+@keyframes t-fade-out { from { opacity: 1; } to { opacity: 0; } }
+
+/* Sheet: slides in from its own edge, leaves faster than it arrives. */
+.t-sheet-panel { --sheet-x: 0; --sheet-y: 0; }
+.t-sheet-panel[data-side="right"] { --sheet-x: 100%; }
+.t-sheet-panel[data-side="left"] { --sheet-x: -100%; }
+.t-sheet-panel[data-side="bottom"] { --sheet-y: 100%; }
+.t-sheet-panel[data-side="top"] { --sheet-y: -100%; }
+.t-sheet-panel[data-state="open"] {
+  animation: t-sheet-in var(--sheet-open-dur) var(--sheet-open-ease) both;
+}
+.t-sheet-panel[data-state="closed"] {
+  animation: t-sheet-out var(--sheet-close-dur) var(--sheet-close-ease) both;
+}
+@keyframes t-sheet-in {
+  from { translate: var(--sheet-x) var(--sheet-y); }
+  to { translate: 0 0; }
+}
+@keyframes t-sheet-out {
+  from { translate: 0 0; }
+  to { translate: var(--sheet-x) var(--sheet-y); }
+}
+
+/* Number pop-in: the old value leaves upward, the new one rises just after
+   it, pulls back, and springs into place. The old value is drawn from
+   data-old so the element's text is only ever the current number. */
+.t-digit-slot { position: relative; display: inline-block; }
+.t-digit { display: inline-block; }
+.t-digit-slot[data-old] .t-digit {
+  animation: t-digit-in var(--digit-dur) linear var(--digit-enter-delay) both;
+}
+.t-digit-slot[data-old]::before {
+  content: attr(data-old);
+  position: absolute;
+  inset: 0;
+  text-align: center;
+  pointer-events: none;
+  animation: t-digit-out var(--digit-exit-dur) linear both;
+}
+@keyframes t-digit-in {
+  0% { transform: translateY(var(--digit-distance)) scale(var(--digit-start-scale)); opacity: 0; filter: blur(var(--digit-blur)); }
+  10% { transform: translateY(calc(var(--digit-distance) * 0.755 + var(--digit-lift) * 0.648)) scale(var(--digit-start-scale)); opacity: 0.245; filter: blur(var(--digit-blur)); }
+  20% { transform: translateY(calc(var(--digit-distance) * 0.206 + var(--digit-lift) * 0.792)) scale(calc(1 + (var(--digit-start-scale) - 1) * 0.792)); opacity: 0.794; filter: blur(calc(var(--digit-blur) * 0.9)); }
+  30% { transform: translateY(calc(var(--digit-lift) * 0.033)) scale(calc(1 + (var(--digit-start-scale) - 1) * 0.033)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0.6)); }
+  40% { transform: translateY(calc(var(--digit-lift) * -0.272)) scale(calc(1 + (var(--digit-peak) - 1) * 0.997)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0.3)); }
+  50% { transform: translateY(calc(var(--digit-lift) * -0.146)) scale(calc(1 + (var(--digit-peak) - 1) * 0.535)); opacity: 1; filter: blur(0); }
+  60% { transform: translateY(calc(var(--digit-lift) * 0.019)) scale(calc(1 + (var(--digit-peak) - 1) * -0.069)); opacity: 1; filter: blur(0); }
+  70% { transform: translateY(calc(var(--digit-lift) * 0.051)) scale(calc(1 + (var(--digit-peak) - 1) * -0.187)); opacity: 1; filter: blur(0); }
+  85% { transform: translateY(calc(var(--digit-lift) * 0.002)) scale(1); opacity: 1; filter: blur(0); }
+  100% { transform: translateY(0) scale(1); opacity: 1; filter: blur(0); }
+}
+@keyframes t-digit-out {
+  0% { transform: translateY(0) scale(1); opacity: 1; filter: blur(0); }
+  40% { transform: translateY(calc(var(--digit-exit-distance) * -0.252)) scale(calc(1 + (var(--digit-start-scale) - 1) * 0.252)); opacity: 1; filter: blur(calc(var(--digit-blur) * 0.252)); }
+  60% { transform: translateY(calc(var(--digit-exit-distance) * -0.748)) scale(calc(1 + (var(--digit-start-scale) - 1) * 0.748)); opacity: 0.42; filter: blur(calc(var(--digit-blur) * 0.748)); }
+  100% { transform: translateY(calc(var(--digit-exit-distance) * -1)) scale(var(--digit-start-scale)); opacity: 0; filter: blur(var(--digit-blur)); }
+}
+
+/* Texts reveal: each line rises out of a slight blur, 40ms behind the one
+   above it. Set the order with style={{ "--i": n }}. */
+.t-reveal {
+  animation: t-reveal var(--stagger-dur) var(--stagger-ease) both;
+  animation-delay: calc(var(--stagger-stagger) * var(--i, 0));
+}
+@keyframes t-reveal {
+  from { opacity: 0; transform: translateY(var(--stagger-distance)); filter: blur(var(--stagger-blur)); }
+  to { opacity: 1; transform: translateY(0); filter: blur(0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .t-modal, .t-overlay, .t-sheet-panel, .t-reveal, .t-digit-slot .t-digit { animation: none !important; }
+  .t-digit-slot[data-old]::before { display: none; }
+}

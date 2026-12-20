@@ -1,10 +1,11 @@
 import React from "react";
+import { PopNumber } from "../ui/pop-number";
 import { cn } from "@/lib/utils";
 
 /**
- * The console readout. Amber stamped behind filter glass at a real scanline
- * pitch. Used on the console's mission-progress strip and inside the assistant,
- * where the board reports its own processing stages.
+ * Status rows set into a slot of bare board. Used for the mission-progress
+ * strip on the hero's base and inside the assistant, where it reports its
+ * own processing stages.
  */
 
 const STATUS_LAMP = {
@@ -88,7 +89,7 @@ export const MissionProgress = ({ unlocked, total, className }) => {
       </span>
 
       <span className="stamped tabular text-legend font-semibold uppercase tracking-stamp">
-        {safeUnlocked}/{safeTotal}
+        <PopNumber value={safeUnlocked} />/{safeTotal}
       </span>
     </div>
   );

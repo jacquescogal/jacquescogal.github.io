@@ -715,30 +715,30 @@ const PortfolioShell = () => {
                 <SubjectPortrait style={subjectParallaxStyle} />
 
                 <div className="relative z-10 min-w-0">
-                  <div className="flex flex-wrap items-center gap-2.5">
+                  <div className="t-reveal flex flex-wrap items-center gap-2.5">
                     <Badge>Open to conversations</Badge>
                     <span className="font-stamp text-legend uppercase tracking-stamp text-ink-faint">
                       Available for focused engineering conversations
                     </span>
                   </div>
-                  <p className="mt-6 font-stamp text-label font-semibold uppercase tracking-stamp-wide text-ink-soft">
+                  <p className="t-reveal mt-6 font-stamp text-label font-semibold uppercase tracking-stamp-wide text-ink-soft" style={{ "--i": 1 }}>
                     Jacques Cogal
                   </p>
-                  <h1 className="cut-letters mt-1.5 max-w-[9ch] text-display text-ink">
+                  <h1 className="cut-letters t-reveal mt-1.5 max-w-[9ch] text-display text-ink" style={{ "--i": 2 }}>
                     Software Engineer
                   </h1>
-                  <p className="mt-5 max-w-xl font-read text-lede text-ink-soft">
+                  <p className="t-reveal mt-5 max-w-xl font-read text-lede text-ink-soft" style={{ "--i": 3 }}>
                     Looking to solve meaningful problems and write impactful code across
                     full-stack, data, and AI systems. Usually found in a lane or a terminal.
                   </p>
 
-                  <dl className="mt-6 flex flex-wrap gap-x-8 gap-y-3">
+                  <dl className="t-reveal mt-6 flex flex-wrap gap-x-8 gap-y-3" style={{ "--i": 4 }}>
                     <FileField label="Based in" value="Singapore" />
                     <FileField label="Employer" value="UBS" />
                     <FileField label="Focus" value="Full-stack · Data · AI systems" />
                   </dl>
 
-                  <div className="mt-6 flex flex-wrap gap-2.5">
+                  <div className="t-reveal mt-6 flex flex-wrap gap-2.5" style={{ "--i": 5 }}>
                     <Button type="button" onClick={downloadResume}>
                       <IconDownload />
                       Resume

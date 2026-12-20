@@ -1,4 +1,5 @@
 import React, { useEffect } from "react";
+import { PopNumber } from "../ui/pop-number";
 import { toast } from "sonner";
 import { IconLock } from "@tabler/icons-react";
 import { Button } from "@/components/ui/button";
@@ -68,7 +69,7 @@ export function AchievementCenter({
             className="flex h-3 w-3 items-center justify-center rounded-full border-2 border-current"
           />
           <span className="font-stamp text-label font-semibold tabular tracking-normal">
-            {unlockedCount}/{totalCount}
+            <PopNumber value={unlockedCount} />/{totalCount}
           </span>
           <span
             data-achievement-progress-line
