@@ -729,7 +729,7 @@ const PortfolioShell = () => {
                   </h1>
                   <p className="t-reveal mt-5 max-w-xl font-read text-lede text-ink-soft" style={{ "--i": 3 }}>
                     Looking to solve meaningful problems and write impactful code across
-                    full-stack, data, and AI systems. Usually found in the pool or a terminal.
+                    full-stack, data, and AI systems. Usually found swimming in code or in the pool.
                   </p>
 
                   <dl className="t-reveal mt-6 flex flex-wrap gap-x-8 gap-y-3" style={{ "--i": 4 }}>
