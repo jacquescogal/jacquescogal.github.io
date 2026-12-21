@@ -248,4 +248,7 @@ body {
   }
   /* A lap frozen at its last frame is just text; hold it at the start. */
   .animate-swim { animation: none !important; }
+  /* The swimmer holds still, a third of the way down the lane. */
+  .animate-lap { animation: none !important; transform: translateX(34%); }
+  .animate-stroke { animation: none !important; }
 }

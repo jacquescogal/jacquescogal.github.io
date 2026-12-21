@@ -9,7 +9,7 @@ import { useReducedMotion } from "../../hooks/useReducedMotion";
  * layers, each casting a shadow on the next. The pool is the one coloured
  * thing in it, because the two things Jacques does are swim and write code,
  * and here they share a lane: three strips of water, a lane rope on the
- * surface, and lines of code doing laps underneath.
+ * surface, a swimmer, and lines of code doing laps underneath.
  *
  * Ambient motion lives only in the water, on slow clocks that never line up.
  * Motion on the content is always caused by something (see the pop-up in
@@ -136,8 +136,61 @@ export const CodeLane = ({ line = 0, duration = 46, className, style }) => {
 };
 
 /**
+ * The swimmer: a card cutout doing freestyle down the lane. Cap, goggles,
+ * two arms half a stroke apart, and a little kick behind. It sits between
+ * the middle and near strips of water, so the near wave hides everything
+ * below the surface and it reads as being in the pool, not on it.
+ */
+const ARM_STYLE = { transformBox: "view-box", transformOrigin: "74px 30px" };
+
+export const Swimmer = ({ scale = 1, duration = 38, delay = -8 }) => (
+  <span
+    aria-hidden="true"
+    className="pointer-events-none absolute inset-x-0 block animate-lap"
+    style={{ bottom: 47 * scale, height: 58, "--lap-dur": `${duration}s`, "--lap-delay": `${delay}s` }}
+  >
+    <svg
+      viewBox="0 0 124 48"
+      width="150"
+      height="58"
+      className="absolute bottom-0 left-0 block overflow-visible"
+      style={{ filter: "drop-shadow(1px 3px 1px rgba(20, 40, 55, 0.3))" }}
+    >
+      {/* Kick. */}
+      <g fill="#FFFFFF">
+        <circle className="animate-dot-pulse" cx="6" cy="27" r="3" />
+        <circle className="animate-dot-pulse" cx="14" cy="21" r="2.2" style={{ animationDelay: "-0.5s" }} />
+        <circle className="animate-dot-pulse" cx="1" cy="19" r="1.8" style={{ animationDelay: "-0.9s" }} />
+      </g>
+      {/* The far arm, half a stroke behind the near one. */}
+      <rect
+        className="animate-stroke"
+        x="72" y="26.5" width="34" height="7" rx="3.5"
+        fill="#DDDCD6"
+        style={{ ...ARM_STYLE, animationDelay: "-0.9s" }}
+      />
+      {/* Body, trunks, head. */}
+      <rect x="14" y="25" width="68" height="12" rx="6" fill="#FAFAF7" />
+      <rect x="34" y="25" width="16" height="12" fill={WATER.near} />
+      <circle cx="90" cy="28" r="9.5" fill="#FAFAF7" />
+      <path d="M80.5 28 A9.5 9.5 0 0 1 99.5 28 Z" fill="#1A4A62" />
+      <rect x="88" y="26.5" width="12" height="4.5" rx="2.2" fill="#22272B" />
+      <rect x="91.5" y="27.5" width="6" height="2.5" rx="1.2" fill={WATER.far} />
+      {/* The near arm. */}
+      <rect
+        className="animate-stroke"
+        x="72" y="26.5" width="34" height="7" rx="3.5"
+        fill="#FFFFFF"
+        style={ARM_STYLE}
+      />
+    </svg>
+  </span>
+);
+
+/**
  * The pool: three strips of water far to near, each darker and slower than
- * the last, a lane rope on the surface, and two lanes of code below it.
+ * the last, a lane rope on the surface, a swimmer in the near water, and
+ * two lanes of code below it.
  * `scale` deepens it for the footer, where it is the last thing on the page.
  */
 export const Pool = ({ scale = 1, parallax = false, className }) => {
@@ -154,6 +207,7 @@ export const Pool = ({ scale = 1, parallax = false, className }) => {
     >
       <WaveStrip color={WATER.far} height={106 * scale} period={190} crest={15} drift={26} duration={13} style={shift(0.04)} />
       <WaveStrip color={WATER.mid} height={86 * scale} period={150} crest={16} drift={18} duration={10} delay={-3} style={shift(0.08)} />
+      <Swimmer scale={scale} delay={scale > 1 ? -22 : -8} />
       <WaveStrip color={WATER.near} height={64 * scale} period={120} crest={14} drift={30} duration={8} delay={-5} style={shift(0.12)} />
       <LaneRope style={{ bottom: 94 * scale }} />
       <CodeLane line={0} duration={46} style={{ bottom: 31 * scale }} />

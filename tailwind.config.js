@@ -148,6 +148,16 @@ module.exports = {
           from: { transform: 'translate3d(0, 0, 0)' },
           to: { transform: 'translate3d(-50%, 0, 0)' },
         },
+        // The swimmer crossing the pool, from just off one side to the other.
+        'lap': {
+          from: { transform: 'translate3d(-140px, 0, 0)' },
+          to: { transform: 'translate3d(100%, 0, 0)' },
+        },
+        // One arm going over: a full turn about the shoulder.
+        'stroke': {
+          from: { transform: 'rotate(0deg)' },
+          to: { transform: 'rotate(-360deg)' },
+        },
         // A punched hole being filled in.
         'cell-strike': {
           '0%': { transform: 'scale(0.2)', opacity: '0' },
@@ -164,6 +174,8 @@ module.exports = {
         'pop-up': 'pop-up 620ms cubic-bezier(0.22, 1, 0.36, 1) both',
         'drift': 'drift var(--drift-dur, 14s) ease-in-out var(--drift-delay, 0s) infinite',
         'swim': 'swim var(--swim-dur, 46s) linear infinite',
+        'lap': 'lap var(--lap-dur, 38s) linear var(--lap-delay, 0s) infinite',
+        'stroke': 'stroke 1.8s linear infinite',
         'cell-strike': 'cell-strike 260ms cubic-bezier(0.22, 1, 0.36, 1) both',
       },
     },
